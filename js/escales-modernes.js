@@ -3,6 +3,65 @@
 
 const ESCALES_MOD = [
 {
+  id: "bombelli", an: 1572, date: "1572", lieu: "Bologne", genre: "paradoxe", niveau: "Dès la Seconde ; nombres complexes en Terminale (maths expertes)",
+  titre: "Bombelli et les nombres impossibles", resume: "Passer par √−1 pour trouver 4",
+  accroche: "Une équation dont la solution est 4, une formule célèbre qui exige la racine carrée d'un nombre négatif. Pour s'en sortir, un ingénieur italien ose calculer avec l'impossible.",
+  etapes: [
+    { t: "pari", titre: "Deux nombres introuvables",
+      q: "En 1545, Jérôme Cardan cherche deux nombres dont la somme vaut 10 et le produit 40. Qu'en penses-tu ?",
+      choix: ["5 et 5 conviennent.", "2 et 8 conviennent.", "Il n'en existe pas : deux nombres de somme 10 ont un produit d'au plus 25.", "Il en existe, mais ce ne sont pas des nombres comme les autres."] },
+    { t: "quiz", titre: "Calculer avec √−1", widget: "bombelli",
+      intro: "Bombelli décide de traiter √−1 comme un nombre ordinaire, avec une seule règle de plus : √−1 × √−1 = −1. Choisis a et b, et élève a + b√−1 au cube. Cherche lequel donne 2 + 11√−1, c'est-à-dire 2 + √−121.",
+      questions: [
+        { q: "Avec la règle de Bombelli, que vaut (√−1)² ?", choix: ["1", "−1", "0", "On ne peut pas le calculer"], bon: 1, expl: "C'est la règle posée par Bombelli, celle que nous écrivons aujourd'hui i² = −1." },
+        { q: "Quel nombre a pour cube 2 + 11√−1 ?", choix: ["1 + 2√−1", "2 + √−1", "11 + 2√−1", "2 + 11√−1"], bon: 1, expl: "(2 + √−1)² = 4 + 4√−1 − 1 = 3 + 4√−1, puis (3 + 4√−1)(2 + √−1) = 6 + 3√−1 + 8√−1 − 4 = 2 + 11√−1." },
+        { q: "Et le cube de 2 − √−1 ?", choix: ["2 + 11√−1", "2 − 11√−1", "−2 − 11√−1", "8"], bon: 1, expl: "Tous les termes en √−1 changent de signe : 2 − 11√−1, c'est-à-dire 2 − √−121." },
+        { q: "La formule de Cardan donne x = ∛(2 + √−121) + ∛(2 − √−121) pour l'équation x³ = 15x + 4. Que vaut x ?", choix: ["4", "2", "2 + √−1", "Rien : la formule échoue"], bon: 0, expl: "(2 + √−1) + (2 − √−1) = 4. Les deux parties « impossibles » s'annulent, et 4 est bien solution : 4³ = 64 = 15 × 4 + 4." },
+      ] },
+    { t: "lecon", titre: "Une formule secrète et une pensée sauvage",
+      texte: `<p>Au début du XVI<sup>e</sup> siècle, l'Italie se passionne pour les équations du troisième degré. Vers 1515, <strong>Scipione del Ferro</strong>, professeur à Bologne, sait résoudre <span class="m">x</span>³ = <span class="m">px</span> + <span class="m">q</span>, mais garde sa méthode pour lui : on gagne alors sa réputation dans des défis publics. En 1535, <strong>Niccolò Tartaglia</strong> la retrouve et remporte un de ces défis.</p>
+<p><strong>Jérôme Cardan</strong>, médecin et mathématicien de Milan, obtient la méthode de Tartaglia et la publie en 1545 dans son <em>Ars Magna</em>. Il y rencontre aussi des racines de nombres négatifs : pour partager 10 en deux parts de produit 40, il trouve 5 + √−15 et 5 − √−15, vérifie que leur produit fait bien 40… et juge le calcul aussi subtil qu'inutile.</p>
+<p>Le vrai problème est ailleurs. Pour <span class="m">x</span>³ = 15<span class="m">x</span> + 4, dont 4 est une solution évidente, la formule de Cardan fait apparaître √−121. Impossible, cette fois, de dire que l'équation n'a pas de solution.</p>
+<p>En 1572, <strong>Rafael Bombelli</strong>, ingénieur qui assèche des marais près de Rome, publie son <em>Algebra</em>. Il pose des règles pour calculer avec ces nouveaux nombres, qu'il appelle « plus de moins » et « moins de moins » : en langage moderne, <span class="m">i</span> × <span class="m">i</span> = −1. Il montre que la racine cubique de 2 + √−121 est 2 + √−1, et retrouve la solution 4. Il qualifie lui-même son idée de « pensée sauvage ».</p>
+<aside class="contexte"><strong>Trois siècles pour comprendre.</strong> Descartes les appelle « imaginaires » (1637). Euler note <span class="m">i</span> le nombre tel que <span class="m">i</span>² = −1 (1777). Wessel (1799) puis Argand (1806) les représentent dans le plan ; Gauss les nomme « nombres complexes » (1831) ; Hamilton les définit comme des couples de réels (1833). Le diaporama <a href="https://stexsnt.github.io/tremplin/diaporamas/complexes/" target="_blank" rel="noopener">Des nombres impossibles aux nombres complexes</a> raconte toute l'histoire.</aside>
+<aside class="legende"><strong>Histoire ou légende ?</strong> L'histoire de la promesse de secret que Cardan aurait trahie vient de Tartaglia lui-même : c'est sa version. Cardan explique avoir publié après avoir vu les papiers de del Ferro, antérieurs à Tartaglia, et il cite d'ailleurs les deux dans son livre. Autre idée reçue : Cardan n'a pas « inventé » les nombres complexes. Il les rencontre et les écarte ; c'est Bombelli qui ose calculer avec.</aside>` },
+    { t: "code", titre: "Le cube de Bombelli en Python", d: 2,
+      caches: ["cube(3, 2)", "cube(-1, 1)", "cube(0, 2)"],
+      enonce: `<p>Un nombre <span class="m">a</span> + <span class="m">b</span>√−1 est représenté par le couple <code>(a, b)</code>. En développant avec la règle √−1 × √−1 = −1, on trouve :</p><p class="formule">(<span class="m">a</span> + <span class="m">b</span>√−1)³ = (<span class="m">a</span>³ − 3<span class="m">ab</span>²) + (3<span class="m">a</span>²<span class="m">b</span> − <span class="m">b</span>³)√−1</p><p>Écris la fonction <code>cube(a, b)</code> qui renvoie le couple <code>(c, d)</code> tel que (<span class="m">a</span> + <span class="m">b</span>√−1)³ = <span class="m">c</span> + <span class="m">d</span>√−1.</p>`,
+      depart: `def cube(a, b):
+    c = a ** 3 - 3 * a * b ** 2
+    # à compléter : la partie devant √−1
+    d = 0
+    return (c, d)
+`,
+      solution: `def cube(a, b):
+    c = a ** 3 - 3 * a * b ** 2
+    d = 3 * a ** 2 * b - b ** 3
+    return (c, d)
+`,
+      tests: [{ appels: [["cube(2, 1)", "(2, 11)"], ["cube(2, -1)", "(2, -11)"], ["cube(1, 1)", "(-2, 2)"], ["cube(0, 1)", "(0, -1)"]] }],
+      indices: ["La partie devant √−1 est 3a²b − b³.", "En Python, a² s'écrit a ** 2.", "d = 3 * a ** 2 * b - b ** 3"] },
+    { t: "quiz", titre: "Multiplier par √−1, c'est tourner", widget: "argand",
+      intro: "Deux siècles après Bombelli, Wessel et Argand placent a + b√−1 au point de coordonnées (a ; b). Choisis un point, puis multiplie-le plusieurs fois par √−1, que l'on note aujourd'hui i.",
+      questions: [
+        { q: "Que donne i × (3 + i) ?", choix: ["3i + 1", "−1 + 3i", "3 − i", "−3 + i"], bon: 1, expl: "i × 3 + i × i = 3i − 1 : le point (3 ; 1) devient (−1 ; 3)." },
+        { q: "Quelle transformation du plan correspond à la multiplication par i ?", choix: ["La symétrie par rapport à l'axe des abscisses", "La rotation d'un quart de tour autour de l'origine", "La translation d'une unité vers le haut", "L'agrandissement de rapport 2"], bon: 1, expl: "Le point tourne d'un quart de tour, dans le sens inverse des aiguilles d'une montre, et reste à la même distance de l'origine." },
+        { q: "Et la multiplication par i², c'est-à-dire par −1 ?", choix: ["Un demi-tour", "Un tour complet", "Rien ne bouge", "Un quart de tour dans l'autre sens"], bon: 0, expl: "Deux quarts de tour font un demi-tour : multiplier par −1, c'est prendre le symétrique par rapport à l'origine. La règle i² = −1 devient une évidence géométrique." },
+        { q: "Combien vaut i⁴ ?", choix: ["−1", "i", "1", "−i"], bon: 2, expl: "Quatre quarts de tour ramènent au point de départ : i⁴ = 1." },
+      ] },
+    { t: "qcm", titre: "Pourquoi l'impossible était nécessaire",
+      q: "La solution cherchée par Bombelli, 4, est un nombre tout à fait ordinaire. Pourquoi a-t-il eu besoin de √−1 ?",
+      choix: ["Parce qu'il ne savait pas vérifier que 4 est solution.", "Parce que la formule de Cardan, appliquée à cette équation, passe obligatoirement par la racine carrée d'un nombre négatif.", "Parce que 4 n'est pas un nombre réel."], bon: 1,
+      retours: ["Le calcul 4³ = 15 × 4 + 4 était à sa portée. Ce qu'il voulait, c'était comprendre pourquoi la formule semblait échouer.", null, "4 est bien un réel. C'est le chemin pour l'atteindre qui passe par les « impossibles »."],
+      expl: "Quand une équation du troisième degré a trois solutions réelles, comme x³ = 15x + 4 (4, −2 + √3 et −2 − √3), la formule de Cardan fait toujours apparaître la racine d'un nombre négatif. Pour se servir de la formule, il fallait donc apprendre à calculer avec ces nombres : c'est de là que viennent les nombres complexes." },
+    { t: "lecon", synthese: true, titre: "Fiche de l'escale",
+      texte: `<p><strong>Le problème.</strong> La formule de Cardan pour le troisième degré fait apparaître √−121 pour une équation dont la solution, 4, est évidente.</p>
+<p><strong>L'idée.</strong> Calculer avec √−1 comme avec un nombre, en posant √−1 × √−1 = −1. Alors (2 + √−1)³ = 2 + √−121, et la formule donne (2 + √−1) + (2 − √−1) = 4.</p>
+<p><strong>La suite.</strong> Les « imaginaires » (Descartes), la notation <span class="m">i</span> (Euler), le plan (Wessel, Argand) : multiplier par <span class="m">i</span>, c'est tourner d'un quart de tour.</p>
+<p><strong>Le contexte.</strong> Del Ferro (vers 1515), Tartaglia (1535), Cardan, <em>Ars Magna</em> (1545), Bombelli, <em>L'Algebra</em> (1572).</p>
+<p><strong>Je sais…</strong></p><ul class="je-sais"><li>calculer avec √−1 en utilisant la règle √−1 × √−1 = −1</li><li>vérifier que (2 + √−1)³ = 2 + 11√−1</li><li>expliquer pourquoi Bombelli avait besoin de ces nombres</li><li>interpréter la multiplication par i comme une rotation</li></ul>` },
+  ] },
+{
   id: "partis", an: 1654, date: "1654", lieu: "Paris et Toulouse", genre: "figure", niveau: "Dès la Seconde, probabilités en Première",
   titre: "Pascal, Fermat et la partie interrompue", resume: "Un été de lettres, et le hasard devient calculable",
   accroche: "Deux joueurs doivent se séparer avant la fin. Comment partager la mise ? La question traîne depuis cent cinquante ans quand un joueur la pose à Pascal.",
@@ -307,7 +366,7 @@ PARCOURS.splice(1, 0, { id: "moy", titre: "Moyen Âge", sous: "De l'Inde à l'It
 [["ant", ESCALES_ANT], ["moy", ESCALES_MOY], ["mod", ESCALES_MOD], ["cont", ESCALES_CONT]].forEach(([id, liste]) => {
   const p = PARCOURS.find(q => q.id === id); p.chapitres.push(...liste); p.chapitres.sort((a, b) => a.an - b.an);
 });
-const NOMS_COURTS = { babylone: "Babylone et √2", pythagore: "Pythagore", zenon: "Zénon", euclide: "Euclide", archimede: "Archimède", eratosthene: "Ératosthène", brahmagupta: "Brahmagupta", alkhwarizmi: "Al-Khwarizmi", fibonacci: "Fibonacci", partis: "Pascal et Fermat", newton: "Newton", konigsberg: "Euler", galois: "Galois", cantor: "Cantor", hilbert: "Hilbert", turing: "Turing", montyhall: "Monty Hall" };
+const NOMS_COURTS = { bombelli: "Bombelli", babylone: "Babylone et √2", pythagore: "Pythagore", zenon: "Zénon", euclide: "Euclide", archimede: "Archimède", eratosthene: "Ératosthène", brahmagupta: "Brahmagupta", alkhwarizmi: "Al-Khwarizmi", fibonacci: "Fibonacci", partis: "Pascal et Fermat", newton: "Newton", konigsberg: "Euler", galois: "Galois", cantor: "Cantor", hilbert: "Hilbert", turing: "Turing", montyhall: "Monty Hall" };
 PARCOURS.flatMap(p => p.chapitres).forEach((c, k) => { c.num = k + 1; c.court = NOMS_COURTS[c.id] || c.titre; });
 A_VENIR.length = 0;
 
@@ -340,6 +399,11 @@ if (typeof LEXIQUE !== "undefined") LEXIQUE.push(
   { t: "Chiffres romains", c: "fibonacci", d: "Écriture des nombres où chaque signe a une valeur fixe (I, V, X, L, C, D, M). Commode pour noter, impraticable pour poser une opération." },
   { t: "Suite de Fibonacci", c: "fibonacci", d: "Suite où chaque terme est la somme des deux précédents : 1, 2, 3, 5, 8, 13… Le rapport de deux termes voisins s'approche du nombre d'or." },
   { t: "Léonard de Pise", c: "fibonacci", d: "Mathématicien italien (vers 1170 à 1250), dit Fibonacci. Son Liber abaci (1202) diffuse en Europe les chiffres indo-arabes et le calcul écrit." },
+  { t: "Nombre imaginaire", c: "bombelli", d: "Nom donné par Descartes (1637) aux racines carrées de nombres négatifs, que l'on jugeait impossibles. Aujourd'hui : un nombre de la forme bi, avec i² = −1." },
+  { t: "Nombre complexe", c: "bombelli", d: "Nombre qui s'écrit a + bi, où a et b sont réels et i² = −1. On le représente par le point de coordonnées (a ; b). Le nom est de Gauss (1831)." },
+  { t: "Formule de Cardan", c: "bombelli", d: "Formule qui résout les équations x³ = px + q, trouvée par del Ferro et Tartaglia, publiée par Cardan en 1545. Elle passe parfois par la racine carrée d'un nombre négatif." },
+  { t: "Rafael Bombelli", c: "bombelli", d: "Ingénieur et mathématicien italien (1526-1572). Dans son Algebra (1572), il donne les premières règles de calcul avec les racines de nombres négatifs." },
+  { t: "Jérôme Cardan", c: "bombelli", d: "Médecin, mathématicien et astrologue italien (1501-1576). Son Ars Magna (1545) publie la résolution des équations du troisième et du quatrième degré." },
   { t: "Problème des partis", c: "partis", d: "Comment partager équitablement l'enjeu d'un jeu de hasard interrompu ? Réponse de Pascal et Fermat : selon les chances de gagner de chacun." },
   { t: "Blaise Pascal", c: "partis", d: "Mathématicien, physicien et écrivain français (1623-1662). Avec Fermat, il fonde en 1654 le calcul des probabilités." },
   { t: "Pierre de Fermat", c: "partis", d: "Magistrat à Toulouse et mathématicien (vers 1607 à 1665). Il résout le problème des partis en dénombrant les fins de partie possibles." },

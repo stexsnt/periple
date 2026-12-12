@@ -1019,3 +1019,11 @@ dialog.projection form { margin-top: 1.2rem; }
 
 /* ----- Contrastes relevés par l'audit d'accessibilité (WCAG AA) ----- */
 [data-theme="clair"] .pb-jour { color: #8F6400; }
+
+/* Bombelli et Argand */
+.argand-fig .grille { stroke: var(--trait); stroke-width: 1; }
+.argand-fig .axe { stroke: var(--encre2); stroke-width: 1.4; }
+.argand-fig .rappel { fill: none; stroke: var(--encre2); stroke-width: 1; stroke-dasharray: 3 4; opacity: .7; }
+.argand-fig .vec { stroke: var(--encre2); stroke-width: 1.6; opacity: .55; } .argand-fig .vec.ici { stroke: var(--soleil); stroke-width: 2.6; opacity: 1; }
+.argand-fig .pt { fill: var(--encre2); } .argand-fig .pt.ici { fill: var(--soleil); }
+.argand-fig .cote.d { text-anchor: end; }

@@ -318,5 +318,51 @@ function widgetTuring(z) {
   init(); return { reveler() {} };
 }
 
-Object.assign(WIDGETS_QUIZ, { heron: widgetHeron, zenon: widgetZenon, euclide: widgetEuclide, position: widgetPosition, carre: widgetCarre, romain: widgetRomain, lapins: widgetLapins, partis: widgetPartis, newton: widgetNewton, permutations: widgetPermutations, hotel: widgetHotel, turing: widgetTuring });
+/* ---------- Bombelli : élever a + b√−1 au cube ---------- */
+const fmtR = (c, d) => { const R = "√−1"; if (d === 0) return String(c).replace("-", "−"); const t = (Math.abs(d) === 1 ? "" : Math.abs(d)) + R; return (c === 0 ? (d < 0 ? "−" : "") : String(c).replace("-", "−") + (d < 0 ? " − " : " + ")) + t; };
+function widgetBombelli(z) {
+  let essais = [];
+  z.innerHTML = `<div class="mcarte"><div class="mcol">
+    <p class="mtitre">Élever a + b√−1 au cube, avec √−1 × √−1 = −1</p>
+    <div class="partis-choix"><label>a <input type="number" id="bo-a" value="1" min="-5" max="5" step="1"></label><label>b <input type="number" id="bo-b" value="1" min="-5" max="5" step="1"></label></div>
+    <div class="actions"><button class="btn" id="bo-go">Élever au cube</button><button class="btn secondaire" id="bo-raz">Effacer</button></div>
+    <p class="metat" id="bo-res" aria-live="polite">Cible : 2 + 11√−1, c'est-à-dire 2 + √−121.</p>
+    <table class="donnees mtable"><thead><tr><th>Nombre</th><th>Son carré</th><th>Son cube</th></tr></thead><tbody></tbody></table></div></div>`;
+  const maj = () => { $("tbody", z).innerHTML = essais.map(([a, b, c2, d2, c, d], k) => `<tr class="${k === essais.length - 1 ? "ici" : ""}"><td>${fmtR(a, b)}</td><td>${fmtR(c2, d2)}</td><td>${c === 2 && d === 11 ? "<b>" + fmtR(c, d) + "</b>" : fmtR(c, d)}</td></tr>`).join(""); };
+  $("#bo-go", z).onclick = () => {
+    const a = Math.max(-5, Math.min(5, Math.round(+$("#bo-a", z).value || 0))), b = Math.max(-5, Math.min(5, Math.round(+$("#bo-b", z).value || 0)));
+    const c2 = a * a - b * b, d2 = 2 * a * b, c = a ** 3 - 3 * a * b * b, d = 3 * a * a * b - b ** 3;
+    essais.push([a, b, c2, d2, c, d]); if (essais.length > 8) essais.shift();
+    $("#bo-res", z).innerHTML = c === 2 && d === 11 ? `Trouvé : (${fmtR(a, b)})³ = 2 + 11√−1 = 2 + √−121.` : c === 2 && d === -11 ? `(${fmtR(a, b)})³ = 2 − 11√−1 : c'est l'autre moitié de la formule.` : `(${fmtR(a, b)})³ = ${fmtR(c, d)}. Cible : 2 + 11√−1.`;
+    maj();
+  };
+  $("#bo-raz", z).onclick = () => { essais = []; $("#bo-res", z).textContent = "Cible : 2 + 11√−1, c'est-à-dire 2 + √−121."; maj(); };
+  maj(); return { reveler() {} };
+}
+
+/* ---------- Wessel et Argand : multiplier par i, c'est tourner ---------- */
+function widgetArgand(z) {
+  let pts = [[3, 1]];
+  const W = 260, u = 26, c0 = W / 2, X = x => c0 + x * u, Y = y => c0 - y * u, NOMS = ["z", "iz", "i²z", "i³z", "i⁴z"];
+  z.innerHTML = `<div class="mcarte heron"><div class="argand-fig"></div><div class="mcol">
+    <p class="mtitre">Le point a + bi est placé en (a ; b)</p>
+    <div class="partis-choix"><label>a <input type="number" id="ar-a" value="3" min="-4" max="4" step="1"></label><label>b <input type="number" id="ar-b" value="1" min="-4" max="4" step="1"></label></div>
+    <div class="actions"><button class="btn" id="ar-i">Multiplier par i</button><button class="btn secondaire" id="ar-raz">Recommencer</button></div>
+    <table class="donnees mtable"><thead><tr><th></th><th>Nombre</th><th>Point</th></tr></thead><tbody></tbody></table></div></div>`;
+  const ecr = (a, b) => b === 0 ? String(a).replace("-", "−") : (a === 0 ? "" : String(a).replace("-", "−") + (b < 0 ? " − " : " + ")) + (a === 0 && b < 0 ? "−" : "") + (Math.abs(b) === 1 ? "" : Math.abs(b)) + "i";
+  const maj = () => {
+    let g = ""; for (let k = -4; k <= 4; k++) g += `<path d="M${X(k)} 8V${W - 8}M8 ${Y(k)}H${W - 8}" class="grille"/>`;
+    const [a0, b0] = pts[0], r = Math.hypot(a0, b0) * u;
+    $(".argand-fig", z).innerHTML = `<svg viewBox="0 0 ${W} ${W}" role="img" aria-label="Plan : le point z et ses images successives par la multiplication par i">${g}<path d="M8 ${c0}H${W - 8}M${c0} 8V${W - 8}" class="axe"/><circle cx="${c0}" cy="${c0}" r="${r}" class="rappel"/>
+      ${pts.map(([a, b], k) => `<path d="M${c0} ${c0}L${X(a)} ${Y(b)}" class="vec ${k === pts.length - 1 ? "ici" : ""}"/><circle cx="${X(a)}" cy="${Y(b)}" r="${k === pts.length - 1 ? 5.5 : 3.5}" class="pt ${k === pts.length - 1 ? "ici" : ""}"/><text x="${X(a) + (a >= 0 ? 8 : -8)}" y="${Y(b) + (b >= 0 ? -6 : 16)}" class="cote ${a >= 0 ? "g" : "d"}">${NOMS[k]}</text>`).join("")}</svg>`;
+    $("tbody", z).innerHTML = pts.map(([a, b], k) => `<tr class="${k === pts.length - 1 ? "ici" : ""}"><td>${NOMS[k]}</td><td>${ecr(a, b)}</td><td>(${String(a).replace("-", "−")} ; ${String(b).replace("-", "−")})</td></tr>`).join("");
+    $("#ar-i", z).disabled = pts.length > 4;
+  };
+  const depart = () => { const a = Math.max(-4, Math.min(4, Math.round(+$("#ar-a", z).value || 0))), b = Math.max(-4, Math.min(4, Math.round(+$("#ar-b", z).value || 0))); pts = [[a, b]]; maj(); };
+  $("#ar-i", z).onclick = () => { const [a, b] = pts[pts.length - 1]; pts.push([-b === 0 ? 0 : -b, a]); maj(); };
+  $("#ar-raz", z).onclick = depart; $("#ar-a", z).onchange = depart; $("#ar-b", z).onchange = depart;
+  maj(); return { reveler() {} };
+}
+
+Object.assign(WIDGETS_QUIZ, { bombelli: widgetBombelli, argand: widgetArgand, heron: widgetHeron, zenon: widgetZenon, euclide: widgetEuclide, position: widgetPosition, carre: widgetCarre, romain: widgetRomain, lapins: widgetLapins, partis: widgetPartis, newton: widgetNewton, permutations: widgetPermutations, hotel: widgetHotel, turing: widgetTuring });
 Object.assign(MANIPS, { chasse: manipChasse, crible: manipCrible, diagonale: manipDiagonale });

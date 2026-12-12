@@ -316,7 +316,7 @@ function vueAccueil() {
   <section class="hero">
     <div class="hero-texte">
       <h1>Refais les gestes qui ont fait les mathématiques.</h1>
-      <p>Dix-sept escales, de Babylone à Berkeley. À chaque escale, un problème à affronter, une méthode à essayer de tes mains, puis l'histoire de celles et ceux qui l'ont résolu.</p>
+      <p>Dix-huit escales, de Babylone à Berkeley. À chaque escale, un problème à affronter, une méthode à essayer de tes mains, puis l'histoire de celles et ceux qui l'ont résolu.</p>
       <div class="hero-actions">
       <a class="btn gros" href="${lien}">${!suite ? "Voir mon profil" : commence ? `Reprendre : ${h(suite.titre)}` : "Commencer le voyage"}</a><a class="btn gros secondaire" href="#/problemes">Tenter un problème</a></div>
     </div>
