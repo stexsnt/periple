@@ -5,7 +5,7 @@
      et cache en secours quand il n'y a pas de connexion.
    À l'installation, seuls les fichiers absents du cache sont téléchargés.
    Si Pyodide est mis à jour, changer CACHE_PY ci-dessous, dans les quatre sites. */
-const CACHE = "periple-v8", CACHE_PY = "pyodide-314";
+const CACHE = "periple-v9", CACHE_PY = "pyodide-314";
 const BASE = ["./", "index.html", "prof.html", "css/style.css", "js/contenu.js", "js/escales-anciennes.js", "js/escales-modernes.js", "js/lexique.js", "js/manips.js", "js/moteur.js", "js/bilan.js", "js/app.js", "js/periple.js", "js/prof.js", "js/confort.js", "js/prof-plus.js", "js/qrcode.min.js", "manifest.webmanifest", "icones/icone-192.png", "icones/icone-512.png",
   "polices/cmu-serif-500-roman.woff2", "polices/cmu-serif-500-italic.woff2", "polices/cmu-serif-700-roman.woff2", "polices/cmu-serif-700-italic.woff2", "polices/cmu-sans-serif-500-roman.woff2", "polices/cmu-sans-serif-700-roman.woff2", "polices/jetbrains-mono-latin-400-normal.woff2", "polices/jetbrains-mono-latin-700-normal.woff2"];
 const PY = ["pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "python_stdlib.zip", "pyodide-lock.json"].map(f => "/pyodide/" + f);
