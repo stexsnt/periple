@@ -418,3 +418,29 @@ function vueProbleme(i) {
   <nav class="etape-nav" aria-label="Navigation entre les problèmes">${i > 0 ? `<a href="#/p/${i - 1}">Problème précédent</a>` : "<span></span>"}${i + 1 < n ? `<a href="#/p/${i + 1}">Problème suivant</a>` : `<a href="#/problemes">Tous les problèmes</a>`}</nav>`;
   ({ reponse: etapeReponse, code: etapeCode, qcm: etapeQcm, quiz: etapeQuiz })[e.t]($(".etape"), DEFIS, i, e);
 }
+
+/* ----- Racines carrées à la française : le trait du radical couvre toute l'expression ----- */
+/* Le texte « √−121 », « √2 », « √a » ou « √(…) » est remplacé, à l'affichage, par un radical dont la barre
+   horizontale s'étend au-dessus du radicande (classe .rac). Les formules plus longues écrivent directement
+   <span class="rac"><span class="rac-sous">…</span></span>. */
+const RE_RAC = /√(\(([^()]*)\)|[−-]?\d+(?:,\d+)?|[−-]?[A-Za-z](?![A-Za-zÀ-ÿ]))/;
+function racinesFrancaises(racine) {
+  const vus = [], w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT, { acceptNode: n => n.nodeValue.includes("√") && !n.parentElement.closest("code, pre, textarea, script, style, svg, .rac") ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+  while (w.nextNode()) vus.push(w.currentNode);
+  vus.forEach(n => {
+    let t = n.nodeValue, m; const frag = document.createDocumentFragment();
+    while ((m = RE_RAC.exec(t))) {
+      if (m.index) frag.append(t.slice(0, m.index));
+      const r = document.createElement("span"), sous = document.createElement("span");
+      r.className = "rac"; sous.className = "rac-sous"; sous.textContent = m[2] !== undefined ? m[2] : m[1];
+      r.append(sous); frag.append(r); t = t.slice(m.index + m[0].length);
+    }
+    if (frag.childNodes.length) { if (t) frag.append(t); n.replaceWith(frag); }
+  });
+}
+if (typeof MutationObserver !== "undefined" && document.body) {
+  let prevu = false;
+  const passer = () => { prevu = false; racinesFrancaises(document.body); };
+  new MutationObserver(() => { if (!prevu) { prevu = true; requestAnimationFrame(passer); } }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  passer();
+}

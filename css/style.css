@@ -1027,3 +1027,8 @@ dialog.projection form { margin-top: 1.2rem; }
 .argand-fig .vec { stroke: var(--encre2); stroke-width: 1.6; opacity: .55; } .argand-fig .vec.ici { stroke: var(--soleil); stroke-width: 2.6; opacity: 1; }
 .argand-fig .pt { fill: var(--encre2); } .argand-fig .pt.ici { fill: var(--soleil); }
 .argand-fig .cote.d { text-anchor: end; }
+
+/* Racine carrée : barre horizontale au-dessus de tout le radicande, comme en France */
+.rac { white-space: nowrap; }
+.rac::before { content: "√"; display: inline-block; transform: scaleY(1.08); transform-origin: 50% 85%; font-style: normal; margin-right: -.04em; }
+.rac-sous { display: inline-block; line-height: 1; border-top: .07em solid currentColor; padding: .02em .08em 0 .1em; }
