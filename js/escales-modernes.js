@@ -359,6 +359,85 @@ const ESCALES_CONT = [
 <p><strong>Le contexte.</strong> Alan Turing (1912-1954), Cambridge, article de 1936. Décryptage d'Enigma à Bletchley Park.</p>
 <p><strong>Je sais…</strong></p><ul class="je-sais"><li>exécuter pas à pas une machine de Turing simple</li><li>expliquer ce qu'est une machine universelle</li><li>dire ce que signifie le problème de l'arrêt</li><li>raconter la vie de Turing en séparant les faits de la légende</li></ul>` },
   ] },
+{
+  id: "fermat", an: 1995, date: "1637 · 1995", lieu: "De Toulouse à Princeton", genre: "figure", niveau: "Dès la Seconde, congruences en maths expertes",
+  titre: "Fermat, la marge et la machine", resume: "Une phrase griffonnée en 1637, une preuve en 1995, une vérification par ordinateur en 2026",
+  accroche: "Un magistrat toulousain écrit dans la marge d'un livre qu'il a une démonstration « merveilleuse ». Il faudra 358 ans pour en trouver une, et 31 ans de plus pour qu'une machine la vérifie.",
+  etapes: [
+    { t: "pari", titre: "Des cubes en deux cubes",
+      q: "Pour les carrés, il y a des solutions : 3² + 4² = 5². Fermat affirme qu'avec des cubes, aucun trio d'entiers positifs ne vérifie a³ + b³ = c³. Qu'en penses-tu ?",
+      choix: ["Il se trompe : en cherchant assez loin, on finira par en trouver.", "Il a raison, mais ce sera très difficile à prouver.", "Il a raison, et la preuve doit être courte puisqu'il l'a trouvée."] },
+    { t: "lecon", titre: "Une note dans une marge",
+      texte: `<p>Vers 1637, à Toulouse, <strong>Pierre de Fermat</strong> lit les <em>Arithmétiques</em> de Diophante, un livre grec du III<sup>e</sup> siècle, dans l'édition latine que Bachet de Méziriac a publiée en 1621. Diophante y explique comment écrire un carré comme somme de deux carrés, à la manière de 3² + 4² = 5².</p>
+<p>Fermat écrit dans la marge, en latin, qu'il est au contraire impossible de partager un cube en deux cubes, une puissance quatrième en deux puissances quatrièmes, et en général une puissance quelconque au-delà du carré en deux puissances de même degré. Il ajoute qu'il en a découvert une démonstration « véritablement merveilleuse », que la marge est trop étroite pour contenir.</p>
+<p>En langage d'aujourd'hui : pour tout entier <span class="m">n</span> ≥ 3, l'équation</p>
+<p class="formule"><span class="m">a</span><sup><span class="m">n</span></sup> + <span class="m">b</span><sup><span class="m">n</span></sup> = <span class="m">c</span><sup><span class="m">n</span></sup></p>
+<p>n'a aucune solution avec des entiers <span class="m">a</span>, <span class="m">b</span>, <span class="m">c</span> strictement positifs.</p>
+<aside class="contexte"><strong>Toulouse, XVII<sup>e</sup> siècle.</strong> Fermat est conseiller au parlement de Toulouse, un magistrat. Les mathématiques sont son loisir, qu'il pratique par lettres avec le père Mersenne, Pascal ou Descartes. Tu l'as déjà croisé à l'escale du problème des partis. Il ne publie presque rien. Après sa mort, en 1665, son fils Samuel réédite le Diophante en 1670 en y imprimant les notes de son père. Le livre annoté par Fermat, lui, est perdu : on ne connaît la célèbre phrase que par cette réédition.</aside>` },
+    { t: "quiz", titre: "Chercher, et presque trouver", widget: "fermat",
+      intro: "Choisis un exposant, puis deux entiers a et b. La machine calcule aⁿ + bⁿ et cherche la puissance n-ième la plus proche. Le second bouton essaie tous les couples jusqu'à 60.",
+      questions: [
+        { q: "Exposant 2, a = 5 et b = 12. Quelle valeur de c convient ?", choix: ["13", "17", "Aucune"], bon: 0, expl: "25 + 144 = 169 = 13². Avec l'exposant 2, les solutions abondent : ce sont les triplets pythagoriciens, connus des Babyloniens." },
+        { q: "Exposant 3, a = 9 et b = 10. Que trouve-t-on ?", choix: ["Une solution : 9³ + 10³ = 12³", "12³ + 1 : on rate d'une seule unité", "Un écart de plusieurs centaines"], bon: 1, expl: "729 + 1 000 = 1 729 et 12³ = 1 728. Si près, et pourtant raté. Ces presque-solutions passionnaient le mathématicien indien Ramanujan." },
+        { q: "Lance la recherche complète pour les exposants 3, 4 et 5. Que constates-tu ?", choix: ["Quelques solutions, très rares", "Aucune solution, seulement des presque-solutions", "Des solutions pour 4, aucune pour 3 et 5"], bon: 1, expl: "Aucune solution jusqu'à 60. Les ordinateurs ont poussé la recherche infiniment plus loin, sans jamais en trouver." },
+        { q: "Une recherche qui ne trouve aucune solution jusqu'à un milliard démontre-t-elle le théorème ?", choix: ["Oui, un milliard d'essais suffit", "Non : une solution pourrait exister plus loin", "Oui, si l'ordinateur ne s'est pas trompé"], bon: 1, expl: "Il y a une infinité d'entiers. Aucune recherche, aussi longue soit-elle, ne remplace une démonstration valable pour tous." },
+      ] },
+    { t: "lecon", titre: "Trois siècles et demi de cas particuliers",
+      texte: `<p>Fermat lui-même ne démontre qu'un cas : celui des puissances quatrièmes. Sa méthode, la <strong>descente infinie</strong>, montre qu'une solution en entraînerait une plus petite, puis une plus petite encore, sans fin. C'est impossible, puisque les entiers positifs ne peuvent pas décroître indéfiniment.</p>
+<p>Ensuite, on avance exposant par exposant :</p>
+<ul>
+<li>en 1770, <strong>Euler</strong> traite les cubes ;</li>
+<li>vers 1820, <strong>Sophie Germain</strong> élabore un plan d'attaque pour tous les exposants premiers et obtient un résultat valable pour une infinité d'entre eux, sous une condition ; Legendre le publie en 1823 dans une note de bas de page ;</li>
+<li>en 1825, Dirichlet et Legendre règlent l'exposant 5 ; en 1839, Lamé règle l'exposant 7 ;</li>
+<li>en 1847, <strong>Kummer</strong> invente de nouveaux nombres et traite d'un coup une grande famille d'exposants, mais pas tous.</li>
+</ul>
+<p>Au XX<sup>e</sup> siècle, le problème change de visage. En 1984, Gerhard Frey remarque qu'une solution de l'équation de Fermat fabriquerait une courbe très étrange. En 1986, Ken Ribet démontre que cette courbe contredirait une conjecture formulée dans les années 1950 par les Japonais Taniyama et Shimura. Démontrer cette conjecture suffirait donc à démontrer Fermat.</p>
+<p>Le 23 juin 1993, à Cambridge, le Britannique <strong>Andrew Wiles</strong> annonce qu'il l'a démontrée, assez du moins pour conclure. En relisant son manuscrit, les spécialistes trouvent une faille. Wiles la contourne le 19 septembre 1994, avec son ancien élève Richard Taylor. La démonstration paraît en 1995 : un article de 129 pages, plus un article de Taylor et Wiles.</p>
+<aside class="legende"><strong>Histoire ou légende ?</strong> Fermat avait-il vraiment une démonstration ? Presque sûrement pas. Il n'en reparle jamais, alors qu'il expose plusieurs fois sa preuve du cas des puissances quatrièmes. Et celle de Wiles utilise des outils inventés trois siècles après lui. Wiles, de son côté, a raconté avoir découvert le problème à dix ans, dans un livre de bibliothèque, et s'être promis de le résoudre. Ce récit est le sien : on n'a que son témoignage, mais il n'a jamais été contredit.</aside>` },
+    { t: "ordre", texte: true, titre: "Remettre l'histoire dans l'ordre", q: "Range ces événements du plus ancien au plus récent.",
+      lignes: ["Fermat écrit sa note dans la marge de Diophante.", "Euler démontre le cas des cubes.", "Sophie Germain s'attaque à tous les exposants premiers.", "Kummer règle une grande famille d'exposants.", "Ribet relie Fermat à la conjecture de Taniyama et Shimura.", "Wiles annonce sa démonstration à Cambridge.", "Wiles et Taylor comblent la faille.", "Un ordinateur vérifie la démonstration ligne à ligne."],
+      expl: "1637, 1770, vers 1820, 1847, 1986, 1993, 1994, 2026." },
+    { t: "lecon", titre: "Démontrer, puis faire vérifier",
+      texte: `<p>Une démonstration de 129 pages, appuyée sur des centaines d'autres articles, peu de gens au monde peuvent la lire en entier. La faille de 1993 a été repérée par des relecteurs humains. Comment être sûr qu'il n'en reste aucune ?</p>
+<p>Depuis quelques années, on peut confier la vérification à un <strong>assistant de preuve</strong>, comme le logiciel <strong>Lean</strong>. On y réécrit chaque étape dans un langage si précis qu'un programme peut contrôler qu'elle découle des précédentes, jusqu'aux axiomes. Le programme ne comprend rien et ne devine rien : il refuse tout pas qui n'est pas justifié. C'est un calcul mécanique, au sens de Turing.</p>
+<p>Traduire ainsi la preuve de Wiles paraissait un travail de plusieurs années. En 2024, le mathématicien Kevin Buzzard lance à Londres un projet collectif pour y parvenir. En septembre 2026, l'entreprise Anthropic annonce que son IA Claude, organisée en dizaines d'agents travaillant en parallèle, a produit en 11 jours une version complète vérifiée par Lean : environ 13 millions de lignes et près de 30 000 théorèmes intermédiaires. En novembre 2026, une équipe de 1 000 agents de Claude Fable 5.2 refait le travail en une trentaine d'heures.</p>
+<aside class="legende"><strong>Histoire ou légende ?</strong> « L'IA a démontré le théorème de Fermat. » C'est faux. La démonstration est celle de Wiles et Taylor. Ce que les machines ont fait, c'est la <em>traduire</em> dans un langage que Lean peut contrôler. Ce qui est garanti, c'est que la démonstration ne contient aucune faille, et ce n'est pas rien. Mais l'idée vient des humains, et c'est Lean, pas l'IA, qui joue le rôle de juge.</aside>
+<aside class="contexte"><strong>Deux machines, deux rôles.</strong> L'IA produit du texte plausible, et peut se tromper. Le vérificateur ne produit rien, mais il ne laisse passer aucune erreur. C'est l'association des deux qui donne un résultat sûr.</aside>` },
+    { t: "code", titre: "Chasser les solutions", d: 2,
+      caches: ["solutions(2, 20)", "solutions(4, 20)", "solutions(2, 5)"],
+      enonce: `<p>Écris la fonction <code>solutions(n, N)</code> qui renvoie la liste de tous les triplets <code>(a, b, c)</code> d'entiers tels que 1 ≤ <span class="m">a</span> ≤ <span class="m">b</span> ≤ <span class="m">c</span> ≤ <span class="m">N</span> et <span class="m">a</span><sup><span class="m">n</span></sup> + <span class="m">b</span><sup><span class="m">n</span></sup> = <span class="m">c</span><sup><span class="m">n</span></sup>, rangés par <span class="m">a</span> croissant, puis par <span class="m">b</span> croissant.</p>
+<p>Essaie ensuite <code>solutions(3, 40)</code> : le programme ne trouvera rien. Fermat avait raison, mais ton programme ne le prouve pas.</p>`,
+      depart: `def solutions(n, N):
+    liste = []
+    for a in range(1, N + 1):
+        for b in range(a, N + 1):
+            for c in range(b, N + 1):
+                pass    # à remplacer
+    return liste
+`,
+      solution: `def solutions(n, N):
+    liste = []
+    for a in range(1, N + 1):
+        for b in range(a, N + 1):
+            for c in range(b, N + 1):
+                if a**n + b**n == c**n:
+                    liste.append((a, b, c))
+    return liste
+`,
+      tests: [{ appels: [["solutions(2, 15)", "[(3, 4, 5), (5, 12, 13), (6, 8, 10), (9, 12, 15)]"], ["solutions(2, 10)", "[(3, 4, 5), (6, 8, 10)]"], ["solutions(3, 30)", "[]"]] }],
+      indices: ["Les trois boucles parcourent déjà tous les triplets possibles : il reste à tester l'égalité.", "En Python, a puissance n s'écrit a**n.", "if a**n + b**n == c**n: liste.append((a, b, c))"] },
+    { t: "qcm", titre: "Le piège des grands nombres",
+      q: "En 1769, Euler conjecture qu'il faut au moins cinq puissances cinquièmes pour obtenir une puissance cinquième par addition. En 1966, deux chercheurs américains, Lander et Parkin, lancent une recherche par ordinateur et trouvent 27⁵ + 84⁵ + 110⁵ + 133⁵ = 144⁵. Que montre cet épisode ?",
+      choix: ["Qu'une conjecture vérifiée sur beaucoup d'exemples peut être fausse.", "Qu'Euler s'est trompé dans un calcul.", "Que le théorème de Fermat est faux pour l'exposant 5."], bon: 0,
+      retours: [null, "Euler n'a pas fait d'erreur de calcul : il a généralisé à partir de cas qui marchaient.", "Fermat parle de deux puissances, pas de quatre : son théorème n'est pas touché."],
+      expl: "Un seul contre-exemple suffit à réfuter une affirmation générale, et un ordinateur peut le trouver. Mais aucune liste d'exemples, si longue soit-elle, ne démontre qu'une affirmation est toujours vraie. Pour Fermat, il fallait une démonstration : l'ordinateur n'est intervenu qu'ensuite, pour la vérifier." },
+    { t: "lecon", synthese: true, titre: "Fiche de l'escale",
+      texte: `<p><strong>L'énoncé.</strong> Pour tout entier <span class="m">n</span> ≥ 3, l'équation <span class="m">a</span><sup><span class="m">n</span></sup> + <span class="m">b</span><sup><span class="m">n</span></sup> = <span class="m">c</span><sup><span class="m">n</span></sup> n'a pas de solution en entiers strictement positifs. Pour <span class="m">n</span> = 2, il y en a une infinité.</p>
+<p><strong>L'histoire.</strong> Note de Fermat vers 1637, publiée par son fils en 1670. Cas particuliers : Fermat (4), Euler (3), Sophie Germain, Dirichlet et Legendre (5), Lamé (7), Kummer. Démonstration complète : Wiles et Taylor, publiée en 1995.</p>
+<p><strong>La vérification.</strong> En 2026, la démonstration est traduite en Lean par des agents d'IA et contrôlée étape par étape par le logiciel. L'IA n'a rien démontré de nouveau : elle a rendu la preuve vérifiable par une machine.</p>
+<p><strong>La leçon.</strong> Des milliards d'essais ne démontrent rien ; un seul contre-exemple réfute. Une démonstration vaut pour tous les cas à la fois.</p>
+<p><strong>Je sais…</strong></p><ul class="je-sais"><li>énoncer le théorème de Fermat et donner des triplets pythagoriciens</li><li>expliquer pourquoi une recherche par ordinateur ne suffit pas</li><li>situer les grandes étapes, de Fermat à Wiles</li><li>dire ce qu'une IA et un vérificateur de preuves ont fait en 2026, et ce qu'ils n'ont pas fait</li></ul>` },
+  ] },
 ];
 
 /* ----- Assemblage : les escales rejoignent leur époque, dans l'ordre chronologique ----- */
@@ -366,7 +445,7 @@ PARCOURS.splice(1, 0, { id: "moy", titre: "Moyen Âge", sous: "De l'Inde à l'It
 [["ant", ESCALES_ANT], ["moy", ESCALES_MOY], ["mod", ESCALES_MOD], ["cont", ESCALES_CONT]].forEach(([id, liste]) => {
   const p = PARCOURS.find(q => q.id === id); p.chapitres.push(...liste); p.chapitres.sort((a, b) => a.an - b.an);
 });
-const NOMS_COURTS = { bombelli: "Bombelli", babylone: "Babylone et √2", pythagore: "Pythagore", zenon: "Zénon", euclide: "Euclide", archimede: "Archimède", eratosthene: "Ératosthène", brahmagupta: "Brahmagupta", alkhwarizmi: "Al-Khwarizmi", fibonacci: "Fibonacci", partis: "Pascal et Fermat", newton: "Newton", konigsberg: "Euler", galois: "Galois", cantor: "Cantor", hilbert: "Hilbert", turing: "Turing", montyhall: "Monty Hall" };
+const NOMS_COURTS = { bombelli: "Bombelli", babylone: "Babylone et √2", pythagore: "Pythagore", zenon: "Zénon", euclide: "Euclide", archimede: "Archimède", eratosthene: "Ératosthène", brahmagupta: "Brahmagupta", alkhwarizmi: "Al-Khwarizmi", fibonacci: "Fibonacci", partis: "Pascal et Fermat", newton: "Newton", konigsberg: "Euler", galois: "Galois", cantor: "Cantor", hilbert: "Hilbert", turing: "Turing", montyhall: "Monty Hall", fermat: "Fermat" };
 PARCOURS.flatMap(p => p.chapitres).forEach((c, k) => { c.num = k + 1; c.court = NOMS_COURTS[c.id] || c.titre; });
 A_VENIR.length = 0;
 
@@ -421,4 +500,11 @@ if (typeof LEXIQUE !== "undefined") LEXIQUE.push(
   { t: "Machine de Turing", c: "turing", d: "Machine imaginaire : un ruban, une tête qui lit et écrit un symbole à la fois, une table de règles. Elle définit ce qu'est un calcul." },
   { t: "Problème de l'arrêt", c: "turing", d: "Aucun programme ne peut dire, pour tout programme, s'il finira par s'arrêter. Démontré par Turing en 1936." },
   { t: "Alan Turing", c: "turing", d: "Mathématicien britannique (1912-1954). Il définit la notion de calcul, conçoit les machines qui décryptent Enigma et pose la question de l'intelligence des machines." },
+  { t: "Dernier théorème de Fermat", c: "fermat", d: "Pour tout entier n ≥ 3, aucun trio d'entiers strictement positifs ne vérifie aⁿ + bⁿ = cⁿ. Énoncé par Fermat vers 1637, démontré par Wiles et Taylor (publication en 1995)." },
+  { t: "Triplet pythagoricien", c: "fermat", d: "Trois entiers a, b, c tels que a² + b² = c², comme 3, 4, 5 ou 5, 12, 13. Il en existe une infinité." },
+  { t: "Descente infinie", c: "fermat", d: "Raisonnement de Fermat : si une solution entraîne toujours une solution plus petite en entiers positifs, il n'y a aucune solution, car on ne peut pas descendre sans fin." },
+  { t: "Contre-exemple", c: "fermat", d: "Un seul cas où une affirmation générale est fausse. Il suffit à la réfuter, alors qu'aucune liste d'exemples ne suffit à la démontrer." },
+  { t: "Assistant de preuve", c: "fermat", d: "Logiciel, comme Lean, qui contrôle qu'une démonstration écrite dans son langage ne contient aucune étape injustifiée." },
+  { t: "Sophie Germain", c: "fermat", d: "Mathématicienne française (1776-1831), autodidacte. Elle écrit à Gauss sous le nom de M. Le Blanc et élabore un plan pour démontrer le théorème de Fermat." },
+  { t: "Andrew Wiles", c: "fermat", d: "Mathématicien britannique, né en 1953. Il annonce en 1993 la démonstration du théorème de Fermat et la complète en 1994 avec Richard Taylor." },
 );

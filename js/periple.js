@@ -289,6 +289,7 @@ Object.assign(VIGNETTES, {
   cantor: `<svg viewBox="0 0 120 120" aria-hidden="true">${[0, 1, 2, 3].map(k => `<rect x="${16 + 22 * k}" y="${16 + 22 * k}" width="22" height="22" class="v2"/>`).join("")}<path d="M16 16H104V104H16ZM38 16V104M60 16V104M82 16V104M16 38H104M16 60H104M16 82H104" class="v0"/></svg>`,
   hilbert: `<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M8 96H112" class="v0"/><rect x="12" y="40" width="26" height="56" class="v1"/><rect x="44" y="52" width="20" height="44" class="v0"/><rect x="70" y="62" width="15" height="34" class="v0"/><rect x="90" y="70" width="11" height="26" class="v0"/><circle cx="32" cy="70" r="2.2" class="vp"/><circle cx="106" cy="84" r="1.6" class="vp"/><circle cx="111" cy="86" r="1.2" class="vp"/></svg>`,
   turing: `<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M4 50H116V78H4M28 50V78M52 50V78M76 50V78M100 50V78" class="v0"/><rect x="52" y="50" width="24" height="28" class="v2"/><path d="M64 44L54 26H74Z" class="v1"/><circle cx="16" cy="64" r="3" class="vp"/><circle cx="88" cy="64" r="3" class="vp"/></svg>`,
+  fermat: `<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="8" width="92" height="104" class="v0"/><path d="M24 26H74M24 38H74M24 50H74M24 62H74M24 74H74M24 86H62" class="v0"/><path d="M82 8V112" class="v1"/><path d="M86 30c4-6 10 4 14-2M86 44c4-6 10 4 14-2M86 58c3-5 8 3 12-1" class="v2"/><circle cx="94" cy="96" r="4" class="vn"/></svg>`,
 });
 
 function frise() {
@@ -316,7 +317,7 @@ function vueAccueil() {
   <section class="hero">
     <div class="hero-texte">
       <h1>Refais les gestes qui ont fait les mathématiques.</h1>
-      <p>Dix-huit escales, de Babylone à Berkeley. À chaque escale, un problème à affronter, une méthode à essayer de tes mains, puis l'histoire de celles et ceux qui l'ont résolu.</p>
+      <p>Dix-neuf escales, de Babylone à Princeton. À chaque escale, un problème à affronter, une méthode à essayer de tes mains, puis l'histoire de celles et ceux qui l'ont résolu.</p>
       <div class="hero-actions">
       <a class="btn gros" href="${lien}">${!suite ? "Voir mon profil" : commence ? `Reprendre : ${h(suite.titre)}` : "Commencer le voyage"}</a><a class="btn gros secondaire" href="#/problemes">Tenter un problème</a></div>
     </div>

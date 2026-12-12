@@ -364,5 +364,39 @@ function widgetArgand(z) {
   maj(); return { reveler() {} };
 }
 
-Object.assign(WIDGETS_QUIZ, { bombelli: widgetBombelli, argand: widgetArgand, heron: widgetHeron, zenon: widgetZenon, euclide: widgetEuclide, position: widgetPosition, carre: widgetCarre, romain: widgetRomain, lapins: widgetLapins, partis: widgetPartis, newton: widgetNewton, permutations: widgetPermutations, hotel: widgetHotel, turing: widgetTuring });
+/* ---------- Fermat : chercher a^n + b^n = c^n, trouver des presque-solutions ---------- */
+function widgetFermat(z) {
+  const P = k => `<sup>${k}</sup>`, ESP = x => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  const racine = (S, n) => { let c = Math.round(S ** (1 / n)); while (c ** n > S) c--; while ((c + 1) ** n <= S) c++; return c; };
+  z.innerHTML = `<div class="mcarte"><div class="mcol">
+    <p class="mtitre">a<sup>n</sup> + b<sup>n</sup> = c<sup>n</sup> : y a-t-il des entiers qui conviennent ?</p>
+    <div class="partis-choix"><label>Exposant n <select id="fe-n"><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>a <input type="number" id="fe-a" value="3" min="1" max="60" step="1"></label><label>b <input type="number" id="fe-b" value="4" min="1" max="60" step="1"></label></div>
+    <div class="actions"><button class="btn" id="fe-go">Calculer</button><button class="btn secondaire" id="fe-tout">Chercher toutes les solutions jusqu'à 60</button></div>
+    <p class="metat" id="fe-res" aria-live="polite"></p>
+    <table class="donnees mtable"><thead><tr><th>a</th><th>b</th><th>c</th><th>Écart</th></tr></thead><tbody></tbody></table></div></div>`;
+  const n = () => +$("#fe-n", z).value, lire = id => Math.max(1, Math.min(60, Math.round(+$(id, z).value || 1)));
+  const ligne = (a, b, c, d) => `<tr><td>${a}</td><td>${b}</td><td>${c}</td><td>${d === 0 ? "<b>solution</b>" : (d > 0 ? "+" : "−") + ESP(Math.abs(d))}</td></tr>`;
+  $("#fe-go", z).onclick = () => {
+    const k = n(), a = lire("#fe-a"), b = lire("#fe-b"), S = a ** k + b ** k, c = racine(S, k), d1 = S - c ** k, d2 = (c + 1) ** k - S;
+    if (d1 === 0) $("#fe-res", z).innerHTML = `${a}${P(k)} + ${b}${P(k)} = ${ESP(S)} = ${c}${P(k)}. Solution trouvée : (${a} ; ${b} ; ${c}).`;
+    else { const cc = d1 < d2 ? c : c + 1, d = d1 < d2 ? d1 : -d2; $("#fe-res", z).innerHTML = `${a}${P(k)} + ${b}${P(k)} = ${ESP(S)}. Coincé entre ${c}${P(k)} = ${ESP(c ** k)} et ${c + 1}${P(k)} = ${ESP((c + 1) ** k)}. Le plus proche : ${cc}${P(k)} ${d > 0 ? "+" : "−"} ${ESP(Math.abs(d))}.`; }
+    $("tbody", z).innerHTML = ligne(a, b, d1 === 0 ? c : (d1 < d2 ? c : c + 1), d1 === 0 ? 0 : (d1 < d2 ? d1 : -d2));
+  };
+  $("#fe-tout", z).onclick = () => {
+    const k = n(), sol = [], pres = [];
+    for (let a = 2; a <= 60; a++) for (let b = a; b <= 60; b++) {
+      const S = a ** k + b ** k, c = racine(S, k), d1 = S - c ** k, d2 = (c + 1) ** k - S;
+      if (d1 === 0) sol.push([a, b, c]);
+      else { const cc = d1 < d2 ? c : c + 1; if (cc > b) pres.push([a, b, cc, d1 < d2 ? d1 : -d2]); }
+    }
+    pres.sort((u, v) => Math.abs(u[3]) - Math.abs(v[3]) || u[0] - v[0]);
+    $("#fe-res", z).innerHTML = sol.length ? `n = ${k} : ${sol.length} solutions avec 2 ≤ a ≤ b ≤ 60. Les premières sont dans le tableau.` : `n = ${k} : aucune solution avec 2 ≤ a ≤ b ≤ 60. Voici les trois presque-solutions les plus proches.`;
+    $("tbody", z).innerHTML = (sol.length ? sol.slice(0, 6).map(([a, b, c]) => ligne(a, b, c, 0)) : pres.slice(0, 3).map(([a, b, c, d]) => ligne(a, b, c, d))).join("");
+  };
+  $("#fe-n", z).onchange = () => { $("#fe-res", z).textContent = `Exposant ${n()} : choisis a et b, puis calcule.`; $("tbody", z).innerHTML = ""; };
+  $("#fe-res", z).textContent = "Choisis l'exposant, puis deux entiers a et b.";
+  return { reveler() {} };
+}
+
+Object.assign(WIDGETS_QUIZ, { fermat: widgetFermat, bombelli: widgetBombelli, argand: widgetArgand, heron: widgetHeron, zenon: widgetZenon, euclide: widgetEuclide, position: widgetPosition, carre: widgetCarre, romain: widgetRomain, lapins: widgetLapins, partis: widgetPartis, newton: widgetNewton, permutations: widgetPermutations, hotel: widgetHotel, turing: widgetTuring });
 Object.assign(MANIPS, { chasse: manipChasse, crible: manipCrible, diagonale: manipDiagonale });

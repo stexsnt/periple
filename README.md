@@ -6,23 +6,23 @@ Aucun serveur, aucun compte, aucune donnée transmise. Le moteur est celui des s
 
 ## Contenu
 
-Dix-huit escales, réparties en quatre époques. Chacune comporte une manipulation interactive, une leçon de contexte
-avec un encadré « Histoire ou légende ? », des questions et une fiche ; treize d'entre elles ont un exercice Python.
+Dix-neuf escales, réparties en quatre époques. Chacune comporte une manipulation interactive, une leçon de contexte
+avec un encadré « Histoire ou légende ? », des questions et une fiche ; quatorze d'entre elles ont un exercice Python.
 
 | Époque | Escales |
 |---|---|
 | Antiquité | Babylone et √2, Pythagore et les irrationnels, Zénon, Euclide, Archimède et π, Ératosthène |
 | Moyen Âge | Brahmagupta et le zéro, al-Khwarizmi, Fibonacci |
 | Temps modernes | Bombelli et les nombres impossibles, Pascal et Fermat, Newton, Euler et Königsberg |
-| Époque contemporaine | Galois, Cantor, Hilbert, Turing, Monty Hall |
+| Époque contemporaine | Galois, Cantor, Hilbert, Turing, Monty Hall, Fermat et Wiles (1637-1995, vérification par ordinateur en 2026) |
 
-Une section Problèmes propose onze énigmes historiques (réponse à saisir ou programme Python), listées dans `DEFIS`.
+Une section Problèmes propose quatorze énigmes historiques (réponse à saisir ou programme Python), listées dans `DEFIS`.
 Chaque époque a sa couleur et son ornement : on les retrouve dès qu'on entre dans une escale ou un problème.
 
 ## Organisation
 
 - `js/contenu.js` : les trois escales du pilote et les problèmes ; le format de chaque type d'étape est décrit en tête de fichier.
-- `js/escales-anciennes.js`, `js/escales-modernes.js` : les quinze autres escales, leur lexique, et l'assemblage par époque.
+- `js/escales-anciennes.js`, `js/escales-modernes.js` : les seize autres escales, leur lexique, et l'assemblage par époque.
 - `js/periple.js` : l'accueil (figure, frise), les étapes « pari », « manip » et « reponse », les manipulations du pilote.
 - `js/manips.js` : les manipulations des autres escales.
 - `js/lexique.js` : termes et personnages, repris en fiches de révision.
