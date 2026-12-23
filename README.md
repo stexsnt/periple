@@ -7,7 +7,7 @@ Aucun serveur, aucun compte, aucune donnée transmise. Le moteur est celui des s
 ## Contenu
 
 Dix-neuf escales, réparties en quatre époques. Chacune comporte une manipulation interactive, une leçon de contexte
-avec un encadré « Histoire ou légende ? », des questions et une fiche ; quatorze d'entre elles ont un exercice Python.
+avec un encadré « Histoire ou légende ? », des questions, une série « À toi » dont les réponses se calculent et s'écrivent, et une fiche. Chaque erreur prévue reçoit son propre message ; quatorze d'entre elles ont un exercice Python.
 
 | Époque | Escales |
 |---|---|

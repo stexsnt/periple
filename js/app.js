@@ -453,6 +453,13 @@ function etapeTri(z, c, i, e) {
   };
 }
 
+/* Question d'une série dont la réponse est un nombre à écrire : { q, nombre, unite?, tol?, retours: { "valeur": message }, sinon, expl }.
+   lireNombre (periple.js) accepte un entier, un décimal à virgule ou une fraction. */
+const montrer = x => x.scrollIntoView({ block: "nearest", behavior: "smooth" });
+const ecrireNombre = q => String(Math.round(q.nombre * 1e4) / 1e4).replace(".", ",").replace("-", "−") + (q.unite ? " " + q.unite : "");
+const champNombre = q => `<div class="nombre"><input id="nb" type="text" inputmode="text" autocomplete="off" spellcheck="false" aria-labelledby="quiz-q" size="6">${q.unite ? `<span>${h(q.unite)}</span>` : ""}<button class="btn" id="nb-ok">Vérifier</button><button class="btn lien" id="nb-voir" hidden>Voir la réponse</button></div>`;
+const retourNombre = (q, v) => { const k = Object.keys(q.retours || {}).find(x => Math.abs(+x - v) < (Number.isInteger(+x) ? 1e-9 : 0.004)); return k !== undefined ? q.retours[k] : q.sinon || "Ce n'est pas ça. Relis la question et réessaie."; };
+
 /* Série de questions, éventuellement accompagnée d'une manipulation interactive. */
 function etapeQuiz(z, c, i, e) {
   let n = 0, erreurs = 0; const N = e.questions.length;
@@ -460,19 +467,33 @@ function etapeQuiz(z, c, i, e) {
   const widget = e.widget ? WIDGETS_QUIZ[e.widget]($(".widget", z)) : null;
   const zq = $(".quiz-q", z);
   const poser = () => {
-    const q = e.questions[n]; let rate = false, fait = false;
-    zq.innerHTML = `<p class="quiz-n">Question ${n + 1} sur ${N}</p><p class="quiz-txt">${h(q.q)}</p><div class="choix">${ordreChoix(q.choix).map(k => `<button data-k="${k}">${h(q.choix[k])}</button>`).join("")}</div><div class="retour-qcm" aria-live="polite"></div>`;
+    const q = e.questions[n]; let rate = false, fait = false, essais = 0;
+    zq.innerHTML = `<p class="quiz-n">Question ${n + 1} sur ${N}</p><p class="quiz-txt" id="quiz-q">${h(q.q)}</p>${q.nombre !== undefined ? champNombre(q) : `<div class="choix">${ordreChoix(q.choix).map(k => `<button data-k="${k}">${h(q.choix[k])}</button>`).join("")}</div>`}<div class="retour-qcm" aria-live="polite"></div>`;
+    const ret = $(".retour-qcm", zq), rater = () => { if (!rate) { rate = true; erreurs++; } };
+    const reussi = vue => {
+      fait = true; ret.textContent = "";
+      if (n + 1 < N) {
+        zq.insertAdjacentHTML("beforeend", `<div class="quiz-expl" role="status"><p><strong>${vue ? `Réponse : ${h(ecrireNombre(q))}.` : "Exact."}</strong> ${h(q.expl || "")}</p><button class="btn" id="suite">Question suivante</button></div>`);
+        $("#suite", zq).onclick = () => { n++; poser(); $(".quiz-txt", zq).scrollIntoView({ block: "nearest" }); };
+        $("#suite", zq).focus({ preventScroll: true });
+      } else { bandeauSucces(zq, c, i, erreurs === 0 ? 3 : erreurs <= Math.ceil(N / 4) ? 2 : 1, (vue ? `Réponse : ${ecrireNombre(q)}. ` : "") + (q.expl || "")); if (widget) widget.reveler(); }
+    };
+    if (q.nombre !== undefined) {
+      const ch = $("#nb", zq), fermer = vue => { ch.disabled = true; ch.classList.add("juste"); $("#nb-ok", zq).disabled = true; $("#nb-voir", zq).hidden = true; reussi(vue); };
+      const verifier = () => {
+        if (fait) return; const v = lireNombre(ch.value);
+        if (Number.isNaN(v)) { ret.textContent = "Écris un nombre : un entier, un décimal à virgule ou une fraction comme 7/3."; return; }
+        if (Math.abs(v - q.nombre) <= (q.tol || 1e-9)) return fermer(false);
+        rater(); essais++; ret.textContent = retourNombre(q, v); montrer(ret); if (essais >= 3) $("#nb-voir", zq).hidden = false; ch.select();
+      };
+      $("#nb-ok", zq).onclick = verifier; ch.onkeydown = ev => { if (ev.key === "Enter") { ev.preventDefault(); verifier(); } };
+      $("#nb-voir", zq).onclick = () => { ch.value = ecrireNombre({ nombre: q.nombre }); fermer(true); };
+      return;
+    }
     $$(".choix button", zq).forEach(b => b.onclick = () => {
-      if (fait) return;
-      if (+b.dataset.k === q.bon) {
-        fait = true; b.classList.add("bon"); $$(".choix button", zq).forEach(x => x.disabled = x !== b);
-        $(".retour-qcm", zq).textContent = "";
-        if (n + 1 < N) {
-          zq.insertAdjacentHTML("beforeend", `<div class="quiz-expl" role="status"><p><strong>Exact.</strong> ${h(q.expl || "")}</p><button class="btn" id="suite">Question suivante</button></div>`);
-          $("#suite", zq).onclick = () => { n++; poser(); $(".quiz-txt", zq).scrollIntoView({ block: "nearest" }); };
-          $("#suite", zq).focus({ preventScroll: true });
-        } else { bandeauSucces(zq, c, i, erreurs === 0 ? 3 : erreurs <= Math.ceil(N / 4) ? 2 : 1, q.expl); if (widget) widget.reveler(); }
-      } else { if (!rate) { rate = true; erreurs++; } b.classList.add("faux"); b.disabled = true; $(".retour-qcm", zq).textContent = "Ce n'est pas ça. Réessaie."; }
+      if (fait) return; const k = +b.dataset.k;
+      if (k === q.bon) { b.classList.add("bon"); $$(".choix button", zq).forEach(x => x.disabled = x !== b); reussi(false); }
+      else { rater(); b.classList.add("faux"); b.disabled = true; ret.textContent = (q.retours && q.retours[k]) || "Ce n'est pas ça. Réessaie."; montrer(ret); }
     });
   };
   poser();

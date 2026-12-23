@@ -884,9 +884,9 @@ figure.figure .graphe circle { fill: var(--fond); stroke: var(--soleil); }
 .ep-titre span { font: 700 clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem) var(--titre); font-style: normal; color: var(--e); }
 .ep-titre + .escales { margin-top: 1rem; }
 
-.mcarte { display: grid; gap: 1rem 2rem; padding: 1.2rem; border: 1px solid var(--trait); border-radius: 18px; background: var(--carte); max-width: 46rem; }
+.mcarte { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem 2rem; padding: 1.2rem; border: 1px solid var(--trait); border-radius: 18px; background: var(--carte); max-width: 46rem; }
 .mcarte.heron, .mcarte.carre { grid-template-columns: minmax(0, 240px) minmax(0, 1fr); align-items: start; }
-.mcol { display: grid; gap: .7rem; min-width: 0; }
+.mcol { display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; min-width: 0; }
 .mcarte svg { display: block; width: 100%; height: auto; }
 .mtitre { margin: 0; font: 700 1.1rem var(--titre); }
 .metat { margin: 0; font-weight: 700; min-height: 3.2em; }
@@ -1035,6 +1035,11 @@ dialog.projection form { margin-top: 1.2rem; }
 .rac-sous::before { content: ""; content: "" / "√"; position: absolute; left: -.6em; width: .6em; top: -.07em; bottom: -.14em; background: currentColor;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 100' preserveAspectRatio='none'%3E%3Cpath d='M0 63L13 55L28 81L53 0H60V5H58.5L33 100H28L7 62L2 66Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 100' preserveAspectRatio='none'%3E%3Cpath d='M0 63L13 55L28 81L53 0H60V5H58.5L33 100H28L7 62L2 66Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+
+/* Réponses à écrire dans les séries de questions */
+.nombre { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .6rem 0; }
+.nombre input { width: 7rem; font: 700 1.1rem var(--mono); padding: .55rem .6rem; border: 2px solid var(--encre2); border-radius: 10px; background: var(--carte); color: var(--encre); text-align: center; }
+.nombre input.juste { border-color: var(--ecaille); opacity: 1; }
 
 /* Pas de ligatures dans le code (règle placée en fin de fichier : « font » les rétablit) : >= doit s'afficher comme il se tape. */
 code, pre, textarea, .mono, [class*="code"], .ed, .ed * { font-variant-ligatures: none; }
