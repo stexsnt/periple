@@ -1041,5 +1041,9 @@ dialog.projection form { margin-top: 1.2rem; }
 .nombre input { width: 7rem; font: 700 1.1rem var(--mono); padding: .55rem .6rem; border: 2px solid var(--encre2); border-radius: 10px; background: var(--carte); color: var(--encre); text-align: center; }
 .nombre input.juste { border-color: var(--ecaille); opacity: 1; }
 
+/* Tablettes et très petits téléphones : l'en-tête tient dans l'écran. */
+@media (min-width: 761px) and (max-width: 900px) { .entete { gap: .5rem; padding-inline: 1rem; } nav.principal { gap: 0; } nav.principal a { padding: .45rem .5rem; font-size: .92rem; } .stats { gap: .5rem; } }
+@media (max-width: 350px) { .entete { gap: .4rem; padding-inline: .7rem; } .stats { gap: .4rem; } }
+
 /* Pas de ligatures dans le code (règle placée en fin de fichier : « font » les rétablit) : >= doit s'afficher comme il se tape. */
 code, pre, textarea, .mono, [class*="code"], .ed, .ed * { font-variant-ligatures: none; }
