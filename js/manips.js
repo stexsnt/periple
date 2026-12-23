@@ -46,7 +46,7 @@ function manipChasse(z, ok) {
     const e = p * p - 2 * q * q;
     if (!essais.some(t => t.p === p && t.q === q)) essais.push({ p, q, e });
     essais.sort((a, b) => Math.abs(a.p / a.q - Math.SQRT2) - Math.abs(b.p / b.q - Math.SQRT2));
-    etat.textContent = Math.abs(e) === 1 ? `${p}/${q} : il ne manque qu'une unité. Si près, et pourtant pas égal.` : e > 0 ? `${p}/${q} est trop grand : p² dépasse 2 × q² de ${e}.` : `${p}/${q} est trop petit : il manque ${-e} à p².`;
+    etat.textContent = Math.abs(e) === 1 ? `${p}/${q} : il s'en faut d'une seule unité. Si près, et pourtant pas égal.` : e > 0 ? `${p}/${q} est trop grand : p² dépasse 2 × q² de ${e}.` : `${p}/${q} est trop petit : il manque ${-e} à p².`;
     $("tbody", z).innerHTML = essais.map(t => `<tr><td>${t.p}/${t.q}</td><td>${sv(t.p / t.q, 8)}</td><td>${(t.p * t.p).toLocaleString("fr-FR")}</td><td>${(2 * t.q * t.q).toLocaleString("fr-FR")}</td><td>${t.e > 0 ? "+" : "−"}${Math.abs(t.e).toLocaleString("fr-FR")}</td></tr>`).join("");
     $("#c-reste", z).textContent = essais.length < 5 ? `Encore ${5 - essais.length} fraction${5 - essais.length > 1 ? "s" : ""} à tester. Essaie de faire tomber l'écart à zéro.` : "L'écart ne tombe jamais à zéro. Hasard, ou impossibilité ?";
     if (essais.length >= 5 && !valide) { valide = true; ok(3); }

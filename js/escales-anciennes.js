@@ -46,7 +46,7 @@ const ESCALES_ANT = [
     return x
 `,
       tests: [{ appels: [["heron(2, 0)", "1"], ["heron(2, 1)", "1.5"], ["heron(2, 3)", "1.4142156862745097"], ["heron(9, 4)", "3.00009155413138"]] }],
-      indices: ["Une boucle for i in range(n) répète n fois.", "À chaque tour : x = (x + a / x) / 2.", "Attention aux parenthèses : la somme d'abord, la division par 2 ensuite."] },
+      indices: ["Une boucle for i in range(n) répète n fois.", "À chaque tour, x est remplacé par la moyenne de deux nombres. Lesquels ?", "Attention aux parenthèses : la somme d'abord, la division par 2 ensuite."] },
     { t: "lecon", synthese: true, titre: "Fiche de l'escale",
       texte: `<p><strong>Le problème.</strong> Trouver la longueur de la diagonale d'un carré de côté 1, c'est-à-dire <span class="m">√2</span>.</p>
 <p><strong>La méthode.</strong> Partir d'un rectangle d'aire 2 et remplacer un côté par la moyenne des deux côtés. Le rectangle se rapproche d'un carré, et le nombre de chiffres exacts double à peu près à chaque étape.</p>
@@ -116,7 +116,7 @@ const ESCALES_ANT = [
 <p class="formule"><span class="m">a</span> + <span class="m">aq</span> + <span class="m">aq</span>² + <span class="m">aq</span>³ + … = <span class="frac"><span><span class="m">a</span></span><span>1 − <span class="m">q</span></span></span></p>
 <p>Ici : 10 ÷ (1 − 0,1) = 100/9 ≈ 11,11 secondes.</p>
 <aside class="contexte"><strong>Deux mille ans d'embarras.</strong> Aristote discute les arguments de Zénon sans parvenir à les réfuter complètement. En 1647, le jésuite Grégoire de Saint-Vincent calcule l'instant du dépassement à l'aide d'une somme infinie. La notion de limite, qui donne un sens rigoureux à ces sommes, est fixée par Augustin Cauchy en 1821.</aside>
-<aside class="legende"><strong>Histoire ou légende ?</strong> Aucun texte de Zénon ne nous est parvenu. Nous connaissons ses paradoxes par Aristote, qui les résume un siècle plus tard, et pour les contredire. Le choix d'Achille et d'une tortue vient peut-être des commentateurs.</aside>` },
+<aside class="legende"><strong>Histoire ou légende ?</strong> Aucun texte de Zénon ne nous est parvenu. Nous connaissons ses paradoxes par Aristote, qui les résume un siècle plus tard, et pour les contredire. Aristote oppose Achille au « plus lent » des coureurs ; la tortue n'apparaît que chez des commentateurs plus tardifs.</aside>` },
     { t: "quiz", titre: "Un autre paradoxe : la moitié du chemin",
       intro: "Pour traverser une pièce, il faut d'abord en parcourir la moitié, puis la moitié de ce qui reste, puis encore la moitié du reste… On additionne donc 1/2 + 1/4 + 1/8 + 1/16 + …",
       questions: [
@@ -139,7 +139,7 @@ const ESCALES_ANT = [
     return total
 `,
       tests: [{ appels: [["somme_geometrique(0.5, 3)", "0.875"], ["somme_geometrique(0.5, 10)", "0.9990234375"], ["somme_geometrique(0.1, 2)", "0.11000000000000001"], ["somme_geometrique(2, 4)", "30"]] }],
-      indices: ["k doit prendre les valeurs 1, 2, …, n : range(1, n + 1).", "q puissance k s'écrit q ** k.", "À chaque tour : total = total + q ** k."] },
+      indices: ["k doit prendre les valeurs 1, 2, …, n : attention aux deux bornes de range.", "Une puissance s'écrit avec **.", "La somme part de 0. Que lui ajoute-t-on au tour numéro k ?"] },
     { t: "qcm", titre: "Attention aux sommes infinies",
       q: "Les termes de la somme 1 + 1/2 + 1/3 + 1/4 + 1/5 + … deviennent aussi petits qu'on veut. Cette somme est-elle finie ?",
       choix: ["Oui : des termes qui tendent vers 0 donnent toujours une somme finie.", "Non : elle dépasse n'importe quel nombre, à condition d'ajouter assez de termes.", "Elle vaut exactement 2."], bon: 1,
@@ -156,7 +156,7 @@ const ESCALES_ANT = [
 {
   id: "euclide", an: -300, date: "vers 300 av. J.-C.", lieu: "Alexandrie, Égypte", genre: "methode", niveau: "Dès la Seconde",
   titre: "L'algorithme d'Euclide", resume: "Le plus vieil algorithme encore en service",
-  accroche: "Il a vingt-trois siècles et il tourne chaque fois que tu ouvres une page web sécurisée. On peut le comprendre avec un rectangle et des carrés.",
+  accroche: "Il a vingt-trois siècles et il sert encore à fabriquer des clés qui protègent les échanges sur Internet. On peut le comprendre avec un rectangle et des carrés.",
   etapes: [
     { t: "lecon", titre: "Le carreleur d'Alexandrie",
       texte: `<p>Tu dois carreler une pièce rectangulaire de 48 sur 18 avec des carreaux carrés, tous identiques, sans en couper un seul. Tu veux les carreaux <strong>les plus grands possible</strong>. Quel côté choisir ?</p>
@@ -168,7 +168,7 @@ const ESCALES_ANT = [
         { q: "Rectangle 48 × 18 : combien de carrés de côté 18 peut-on retirer d'abord ?", choix: ["1", "2", "3"], bon: 1, expl: "48 = 2 × 18 + 12 : deux carrés de côté 18, et il reste un rectangle de 18 sur 12." },
         { q: "Quel est le côté du dernier carré, celui qui termine le découpage ?", choix: ["2", "3", "6", "12"], bon: 2, expl: "18 = 1 × 12 + 6, puis 12 = 2 × 6 + 0. Le dernier carré a pour côté 6." },
         { q: "Pourquoi ce dernier carré pave-t-il tout le rectangle de départ ?", choix: ["Parce qu'il est le plus petit.", "Parce que son côté tombe juste dans tous les carrés précédents.", "C'est un hasard propre à cet exemple."], bon: 1, expl: "6 tombe juste dans 12, donc dans 18 = 12 + 6, donc dans 48 = 2 × 18 + 12. Et aucun carré plus grand ne convient. Le PGCD de 48 et 18 est 6." },
-        { q: "Essaie le rectangle 34 × 21. Que vaut le PGCD ?", choix: ["1", "3", "7", "13"], bon: 0, expl: "On descend jusqu'au carré de côté 1 : 34 et 21 n'ont aucun diviseur commun à part 1. On dit qu'ils sont premiers entre eux. Ici, on ne retire qu'un carré à chaque fois : c'est le cas le plus lent." },
+        { q: "Essaie le rectangle 34 × 21. Que vaut le PGCD ?", choix: ["1", "3", "7", "13"], bon: 0, expl: "On descend jusqu'au carré de côté 1 : 34 et 21 n'ont aucun diviseur commun à part 1. On dit qu'ils sont premiers entre eux. Ici, on ne retire qu'un carré à chaque fois, sauf à la fin : c'est le cas le plus lent." },
       ] },
     { t: "lecon", titre: "Les Éléments",
       texte: `<p>Retirer deux carrés de côté 18 dans une longueur de 48 et constater qu'il reste 12, c'est faire une division : 48 = 2 × 18 + 12. L'algorithme d'Euclide s'écrit donc comme une suite de divisions, où l'on remplace chaque fois le grand nombre par le petit, et le petit par le reste. Le PGCD est le dernier reste non nul.</p>
@@ -193,7 +193,7 @@ const ESCALES_ANT = [
 `,
       tests: [{ appels: [["pgcd(48, 18)", "6"], ["pgcd(1071, 462)", "21"], ["pgcd(17, 5)", "1"], ["pgcd(100, 75)", "25"]] }],
       requis: ["while"], interdit: ["gcd"],
-      indices: ["On ne connaît pas d'avance le nombre de divisions : c'est une boucle while b != 0.", "Les deux remplacements doivent se faire en même temps : a, b = b, a % b.", "Quand b vaut 0, le PGCD est dans a."] },
+      indices: ["On ne connaît pas d'avance le nombre de divisions : quelle boucle choisir, et avec quelle condition ?", "Les deux remplacements doivent se faire en même temps, comme dans un échange : x, y = y, x échange x et y.", "Quand b vaut 0, le PGCD est dans a."] },
     { t: "qcm", titre: "Encore en service",
       q: "Pourquoi l'algorithme d'Euclide est-il toujours utilisé, notamment pour sécuriser les échanges sur Internet ?",
       choix: ["Parce qu'il reste très rapide même sur des nombres de plusieurs centaines de chiffres.", "Parce qu'aucun autre moyen de calculer un PGCD n'est connu.", "Par tradition."], bon: 0,
@@ -254,7 +254,7 @@ const ESCALES_ANT = [
     return premiers
 `,
       tests: [{ appels: [["crible(10)", "[2, 3, 5, 7]"], ["crible(30)", "[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]"], ["len(crible(100))", "25"], ["crible(1)", "[]"]] }],
-      indices: ["Les multiples de p sont 2p, 3p, 4p… jusqu'à n.", "range(2 * p, n + 1, p) parcourt ces multiples : le troisième nombre est le pas.", "Pour barrer m : libre[m] = False."] },
+      indices: ["Les multiples de p sont 2p, 3p, 4p… jusqu'à n.", "range accepte un troisième nombre, le pas : range(10, 31, 5) donne 10, 15, 20, 25, 30.", "Barrer un nombre, c'est changer sa case dans la liste libre."] },
     { t: "lecon", synthese: true, titre: "Fiche de l'escale",
       texte: `<p><strong>Le problème.</strong> Dresser la liste des nombres premiers jusqu'à un entier donné.</p>
 <p><strong>La méthode.</strong> Prendre le plus petit nombre non barré : il est premier. Barrer ses multiples. Recommencer. On s'arrête dès que le carré du nombre dépasse la limite.</p>
@@ -332,7 +332,7 @@ const ESCALES_MOY = [
       ] },
     { t: "lecon", titre: "La Maison de la sagesse",
       texte: `<p>Bagdad, fondée en 762, est alors l'une des plus grandes villes du monde. Le calife al-Ma'mun y soutient une institution savante, la Maison de la sagesse, où l'on traduit en arabe les textes grecs, indiens et persans, et où l'on fait de l'astronomie, de la géographie et des mathématiques.</p>
-<p>Al-Khwarizmi y écrit un <em>Abrégé du calcul par la restauration et la comparaison</em>. « Restauration » se dit <em>al-jabr</em> : c'est l'opération qui consiste à faire passer un terme d'un côté à l'autre de l'égalité. Le mot est devenu <strong>algèbre</strong>.</p>
+<p>Al-Khwarizmi y écrit un <em>Abrégé du calcul par la restauration et la comparaison</em>. « Restauration » se dit <em>al-jabr</em> : c'est l'opération qui fait disparaître un terme retranché, en l'ajoutant des deux côtés de l'égalité. Le mot est devenu <strong>algèbre</strong>.</p>
 <p>Son livre vise des usages précis : partager un héritage selon le droit musulman, régler un litige commercial, mesurer un terrain, creuser un canal.</p>
 <p>Un autre de ses ouvrages présente le calcul indien avec les dix chiffres. Traduit en latin, il commence par les mots <em>Dixit Algorizmi</em>, « al-Khwarizmi a dit ». De son nom déformé vient le mot <strong>algorithme</strong>.</p>
 <aside class="legende"><strong>Histoire ou légende ?</strong> « Al-Khwarizmi a inventé l'algèbre » : il faut nuancer. Les scribes de Babylone, Diophante et Brahmagupta résolvaient déjà des équations de ce genre. La nouveauté est ailleurs : il classe toutes les équations du second degré en six types, donne pour chacun une méthode générale, et la justifie par une figure. C'est la première théorie des équations.</aside>` },
@@ -359,7 +359,7 @@ def racine_positive(b, c):
 `,
       tests: [{ appels: [["racine_positive(10, 39)", "3.0"], ["racine_positive(6, 16)", "2.0"], ["racine_positive(8, 33)", "3.0"], ["racine_positive(2, 1)", "0.41421356237309515"]] }],
       requis: ["sqrt"],
-      indices: ["L'aire du grand carré est c + moitie ** 2.", "Son côté est sqrt(c + moitie ** 2).", "Ce côté mesure x + moitie : il reste à retrancher moitie."] },
+      indices: ["Quelle est l'aire du grand carré, une fois le coin ajouté ?", "Du côté du grand carré à son aire, on passe par un carré. Et dans l'autre sens ?", "Le côté du grand carré mesure x plus la moitié de b. Comment en déduire x ?"] },
     { t: "lecon", synthese: true, titre: "Fiche de l'escale",
       texte: `<p><strong>Le problème.</strong> Résoudre <span class="m">x</span>² + 10<span class="m">x</span> = 39 par une méthode générale et démontrée.</p>
 <p><strong>La méthode.</strong> Ajouter des deux côtés le carré de la moitié du coefficient de <span class="m">x</span>. Le membre de gauche devient un carré : (<span class="m">x</span> + 5)² = 64.</p>

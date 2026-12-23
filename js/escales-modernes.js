@@ -22,7 +22,7 @@ const ESCALES_MOD = [
       texte: `<p>Au début du XVI<sup>e</sup> siècle, l'Italie se passionne pour les équations du troisième degré. Vers 1515, <strong>Scipione del Ferro</strong>, professeur à Bologne, sait résoudre <span class="m">x</span>³ + <span class="m">px</span> = <span class="m">q</span>, mais garde sa méthode pour lui : on gagne alors sa réputation dans des défis publics. En 1535, <strong>Niccolò Tartaglia</strong> la retrouve et remporte un de ces défis.</p>
 <p><strong>Jérôme Cardan</strong>, médecin et mathématicien de Milan, obtient la méthode de Tartaglia, l'étend aux autres équations du troisième degré et la publie en 1545 dans son <em>Ars Magna</em>. Il y rencontre aussi des racines de nombres négatifs : pour partager 10 en deux parts de produit 40, il trouve 5 + √−15 et 5 − √−15, vérifie que leur produit fait bien 40… et juge le calcul aussi subtil qu'inutile.</p>
 <p>Le vrai problème est ailleurs. Pour <span class="m">x</span>³ = 15<span class="m">x</span> + 4, dont 4 est une solution évidente, la formule de Cardan fait apparaître √−121. Impossible, cette fois, de dire que l'équation n'a pas de solution.</p>
-<p>En 1572, <strong>Rafael Bombelli</strong>, ingénieur qui assèche des marais près de Rome, publie son <em>Algebra</em>. Il pose des règles pour calculer avec ces nouveaux nombres, qu'il appelle « plus de moins » et « moins de moins » : en langage moderne, <span class="m">i</span> × <span class="m">i</span> = −1. Il montre que la racine cubique de 2 + √−121 est 2 + √−1, et retrouve la solution 4. Il prévient que ce calcul paraîtra à beaucoup « plus sophistiqué que réel ».</p>
+<p>En 1572, <strong>Rafael Bombelli</strong>, ingénieur qui a asséché les marais du Val di Chiana, en Toscane, publie son <em>Algebra</em>. Il pose des règles pour calculer avec ces nouveaux nombres, qu'il appelle « plus de moins » et « moins de moins » : en langage moderne, <span class="m">i</span> × <span class="m">i</span> = −1. Il montre que la racine cubique de 2 + √−121 est 2 + √−1, et retrouve la solution 4. Il prévient que ce calcul paraîtra à beaucoup « plus sophistiqué que réel ».</p>
 <aside class="contexte"><strong>Trois siècles pour comprendre.</strong> Descartes les appelle « imaginaires » (1637). Euler note <span class="m">i</span> le nombre tel que <span class="m">i</span>² = −1 (1777). Wessel (1799) puis Argand (1806) les représentent dans le plan ; Gauss les nomme « nombres complexes » (1831) ; Hamilton les définit comme des couples de réels (1833). Le diaporama <a href="https://stexsnt.github.io/tremplin/diaporamas/complexes/" target="_blank" rel="noopener">Des nombres impossibles aux nombres complexes</a> raconte toute l'histoire.</aside>
 <aside class="legende"><strong>Histoire ou légende ?</strong> L'histoire de la promesse de secret que Cardan aurait trahie vient de Tartaglia lui-même : c'est sa version. Cardan explique avoir publié après avoir vu les papiers de del Ferro, antérieurs à Tartaglia, et il cite d'ailleurs les deux dans son livre. Autre idée reçue : Cardan n'a pas « inventé » les nombres complexes. Il les rencontre et les écarte ; c'est Bombelli qui ose calculer avec.</aside>` },
     { t: "code", titre: "Le cube de Bombelli en Python", d: 2,
@@ -40,7 +40,7 @@ const ESCALES_MOD = [
     return (c, d)
 `,
       tests: [{ appels: [["cube(2, 1)", "(2, 11)"], ["cube(2, -1)", "(2, -11)"], ["cube(1, 1)", "(-2, 2)"], ["cube(0, 1)", "(0, -1)"]] }],
-      indices: ["La partie devant √−1 est 3a²b − b³.", "En Python, a² s'écrit a ** 2.", "d = 3 * a ** 2 * b - b ** 3"] },
+      indices: ["La partie devant √−1 est 3a²b − b³.", "En Python, a² s'écrit a ** 2, et le signe × ne se sous-entend jamais."] },
     { t: "quiz", titre: "Multiplier par √−1, c'est tourner", widget: "argand",
       intro: "Deux siècles après Bombelli, Wessel et Argand placent a + b√−1 au point de coordonnées (a ; b). Choisis un point, puis multiplie-le plusieurs fois par √−1, que l'on note aujourd'hui i.",
       questions: [
@@ -105,7 +105,7 @@ const ESCALES_MOD = [
     return (chance(a - 1, b) + chance(a, b - 1)) / 2
 `,
       tests: [{ appels: [["chance(1, 2)", "0.75"], ["chance(1, 3)", "0.875"], ["chance(2, 3)", "0.6875"], ["chance(1, 1)", "0.5"]] }],
-      indices: ["Si le premier joueur gagne la manche, il ne lui en manque plus que a − 1.", "Si c'est l'adversaire, il ne lui en manque plus que b − 1.", "return (chance(a - 1, b) + chance(a, b - 1)) / 2"] },
+      indices: ["Si le premier joueur gagne la manche, il ne lui en manque plus que a − 1.", "Si c'est l'adversaire, il ne lui en manque plus que b − 1.", "Les deux issues sont équiprobables : on renvoie la moyenne de deux appels de la fonction."] },
     { t: "qcm", titre: "Ce qui a changé en 1654",
       q: "Qu'y a-t-il de vraiment nouveau dans le raisonnement de Pascal et de Fermat ?",
       choix: ["Ils sont les premiers à jouer à pile ou face.", "Ils raisonnent sur tous les avenirs possibles, pesés selon leurs chances, au lieu de regarder le passé de la partie.", "Ils prouvent que le hasard n'existe pas."], bon: 1,
@@ -141,7 +141,7 @@ const ESCALES_MOD = [
     { t: "lecon", titre: "L'année de la peste",
       texte: `<p>En 1665, la peste ferme l'université de Cambridge. Newton, étudiant de vingt-deux ans, rentre dans la ferme familiale de Woolsthorpe. En dix-huit mois d'isolement, il pose les bases du calcul des dérivées et des intégrales, de sa théorie de la lumière et de celle de la gravitation.</p>
 <p>Il publie très peu. Le manuscrit de 1669 n'est imprimé qu'en 1711. Entre-temps, Leibniz a découvert de son côté le même calcul et l'a publié le premier : la querelle de priorité qui s'ensuit empoisonne la science européenne pendant des décennies.</p>
-<aside class="contexte"><strong>Retour à Babylone.</strong> Applique la méthode à l'équation <span class="m">x</span>² − 2 = 0. La dérivée de <span class="m">x</span>² − 2 est 2<span class="m">x</span>, donc la valeur suivante est <span class="m">x</span> − (<span class="m">x</span>² − 2) ÷ (2<span class="m">x</span>), ce qui se simplifie en (<span class="m">x</span> + 2 ÷ <span class="m">x</span>) ÷ 2. C'est exactement la moyenne des scribes : la méthode de Babylone est un cas particulier de celle de Newton, trente-cinq siècles plus tôt.</aside>
+<aside class="contexte"><strong>Retour à Babylone.</strong> Applique la méthode à l'équation <span class="m">x</span>² − 2 = 0. La dérivée de <span class="m">x</span>² − 2 est 2<span class="m">x</span>, donc la valeur suivante est <span class="m">x</span> − (<span class="m">x</span>² − 2) ÷ (2<span class="m">x</span>), ce qui se simplifie en (<span class="m">x</span> + 2 ÷ <span class="m">x</span>) ÷ 2. C'est exactement la moyenne que l'on prête aux scribes : la méthode de Babylone est un cas particulier de celle de Newton, trente-cinq siècles plus tôt.</aside>
 <aside class="legende"><strong>Histoire ou légende ?</strong> Newton n'a jamais dessiné de tangente pour cette méthode : il manipule des développements algébriques, équation par équation. Joseph Raphson la simplifie en 1690, et c'est Thomas Simpson, en 1740, qui lui donne sa forme actuelle avec la dérivée. Quant à la pomme, Newton a bien raconté, à la fin de sa vie, que la chute d'une pomme l'avait fait réfléchir à la gravitation. Rien ne dit qu'elle lui soit tombée sur la tête.</aside>` },
     { t: "code", titre: "Newton en Python", d: 2,
       caches: ["newton(2, 3)", "newton(3, 4)", "newton(2.5, 1)"],
@@ -161,12 +161,12 @@ const ESCALES_MOD = [
     return x
 `,
       tests: [{ appels: [["newton(2, 0)", "2"], ["newton(2, 1)", "2.1"], ["newton(3, 1)", "2.36"], ["newton(2, 5)", "2.0945514815423265"]] }],
-      indices: ["La nouvelle valeur est l'ancienne, moins f divisé par la pente.", "x = x - f / pente"] },
+      indices: ["Pour descendre de la hauteur f avec une telle pente, de combien faut-il reculer ?", "La nouvelle valeur remplace l'ancienne dans la même variable x."] },
     { t: "qcm", titre: "Quand la méthode déraille",
       q: "Que se passe-t-il si l'on part d'un point où la tangente est horizontale ?",
       choix: ["La méthode donne la solution du premier coup.", "La tangente ne coupe jamais l'axe : la méthode ne peut pas continuer.", "On retombe sur le point de départ."], bon: 1,
       retours: ["Une tangente horizontale reste à la même hauteur : elle ne rejoint pas l'axe.", null, "Il n'y a pas de point suivant du tout."],
-      expl: "La pente vaut 0, et la formule demanderait de diviser par 0. Près d'un tel point, la tangente coupe l'axe très loin et la méthode part à la dérive. Il faut donc partir assez près de la solution. Bien employée, elle reste l'une des plus utilisées au monde : c'est elle qui tourne dans ta calculatrice quand tu demandes de résoudre une équation." },
+      expl: "La pente vaut 0, et la formule demanderait de diviser par 0. Près d'un tel point, la tangente coupe l'axe très loin et la méthode part à la dérive. Il faut donc partir assez près de la solution. Bien employée, elle reste l'une des plus utilisées au monde : quand une calculatrice résout une équation, elle emploie souvent une méthode de cette famille." },
     { t: "lecon", synthese: true, titre: "Fiche de l'escale",
       texte: `<p><strong>Le problème.</strong> Résoudre une équation <span class="m">f</span>(<span class="m">x</span>) = 0 pour laquelle il n'existe pas de formule commode.</p>
 <p><strong>La méthode.</strong> Remplacer la courbe par sa tangente et prendre le point où cette tangente coupe l'axe : <span class="m">x</span> − <span class="m">f</span>(<span class="m">x</span>) ÷ <span class="m">f</span>′(<span class="m">x</span>). Recommencer.</p>
@@ -183,7 +183,7 @@ const ESCALES_CONT = [
   accroche: "Recalé deux fois à Polytechnique, emprisonné pour ses idées, mort à vingt ans. Ses soixante pages ont changé la façon de faire de l'algèbre.",
   etapes: [
     { t: "lecon", titre: "L'équation qui résiste",
-      texte: `<p>Tu connais, ou tu connaîtras bientôt, la formule qui résout toute équation du second degré avec une racine carrée. Les scribes de Babylone savaient déjà s'en passer, et al-Khwarizmi en a fait une théorie.</p>
+      texte: `<p>Tu connais, ou tu connaîtras bientôt, la formule qui résout toute équation du second degré avec une racine carrée. Les scribes de Babylone résolvaient déjà de tels problèmes, sans formule, et al-Khwarizmi en a fait une théorie.</p>
 <p>Au XVI<sup>e</sup> siècle, des mathématiciens italiens trouvent des formules pour le troisième et le quatrième degré. Elles sont longues, elles empilent racines carrées et racines cubiques, mais elles existent. Jérôme Cardan les publie en 1545.</p>
 <p>Tout le monde s'attend à ce que le cinquième degré suive. Pendant près de trois siècles, les meilleurs s'y essaient. Aucun n'y parvient.</p>
 <p>En 1824, un Norvégien de vingt-deux ans, Niels Abel, démontre l'impensable : <strong>il n'existe aucune formule générale pour le cinquième degré</strong>. Reste une question. Certaines équations de degré 5 se résolvent quand même. Lesquelles, et pourquoi celles-là ? La réponse vient d'un lycéen parisien.</p>` },
@@ -198,10 +198,10 @@ const ESCALES_CONT = [
     { t: "lecon", titre: "Une vie de vingt ans",
       texte: `<p><strong>Évariste Galois</strong> naît en 1811 à Bourg-la-Reine, près de Paris. Au lycée Louis-le-Grand, il découvre les mathématiques à quinze ans et lit en quelques jours des traités destinés aux savants. Ses professeurs le trouvent brillant et insupportable.</p>
 <p>Il échoue deux fois au concours de l'École polytechnique. En 1829, son père, maire de Bourg-la-Reine, se suicide après une campagne de calomnies. Évariste entre à l'École préparatoire, la future École normale ; il en est renvoyé après la révolution de 1830 pour avoir attaqué son directeur dans un journal.</p>
-<p>Il envoie trois fois ses résultats à l'Académie des sciences. Le premier mémoire est égaré. Le deuxième est confié à Fourier, qui meurt avant de l'avoir lu. Le troisième est rejeté en 1831 : le rapporteur, Poisson, le juge incompréhensible.</p>
+<p>Il envoie trois fois ses résultats à l'Académie des sciences. En 1829, le rapporteur est Cauchy, qui ne présente jamais le travail. Le deuxième mémoire, en 1830, est confié à Fourier, qui meurt peu après ; on ne le retrouve pas. Le troisième est rejeté en 1831 : le rapporteur, Poisson, le juge incompréhensible.</p>
 <p>Républicain ardent sous le règne de Louis-Philippe, Galois est arrêté deux fois et passe plusieurs mois en prison. Le 30 mai 1832, peu après sa libération, il est blessé au ventre dans un duel au pistolet. Il meurt le lendemain. Il a vingt ans.</p>
 <aside class="contexte"><strong>Quatorze ans d'attente.</strong> La veille du duel, Galois écrit à son ami Auguste Chevalier une lettre où il résume ses découvertes et demande qu'on les soumette aux grands mathématiciens d'Allemagne. Ses papiers sont publiés par Joseph Liouville en 1846. Il faut encore une génération pour qu'ils soient compris. La notion de groupe, qu'il a introduite, sert aujourd'hui en chimie, en physique des particules et en cryptographie.</aside>
-<aside class="legende"><strong>Histoire ou légende ?</strong> On lit partout qu'il a rédigé toute sa théorie en une nuit, avant le duel. C'est faux : ses mémoires étaient écrits depuis des mois. Cette nuit-là, il les relit, les annote et rédige sa lettre. Dans une marge, il écrit bien qu'il n'a pas le temps : la phrase est authentique. Les raisons du duel restent obscures. Une histoire d'amour malheureuse est attestée par ses lettres ; la thèse d'un complot politique, souvent reprise, ne repose sur aucune preuve.</aside>` },
+<aside class="legende"><strong>Histoire ou légende ?</strong> On lit partout qu'il a rédigé toute sa théorie en une nuit, avant le duel. C'est faux : ses mémoires étaient écrits depuis des mois. Cette nuit-là, il les relit, les annote et rédige sa lettre. Dans une marge, il écrit bien qu'il n'a pas le temps : la phrase est authentique. On lit aussi que Cauchy aurait perdu ou méprisé son premier travail. Une lettre de 1830, retrouvée par l'historien René Taton, montre au contraire qu'il comptait le présenter ; il a sans doute conseillé à Galois de le remanier. Les raisons du duel restent obscures. Une histoire d'amour malheureuse est attestée par ses lettres ; la thèse d'un complot politique, souvent reprise, ne repose sur aucune preuve.</aside>` },
     { t: "code", titre: "Compter les dispositions", d: 1,
       caches: ["factorielle(4)", "factorielle(6)", "factorielle(10)"],
       enonce: `<p>Le nombre de façons de ranger <span class="m">n</span> objets est le produit 1 × 2 × 3 × … × <span class="m">n</span>. On l'appelle la factorielle de <span class="m">n</span>.</p><p>Écris la fonction <code>factorielle(n)</code>. Regarde ensuite à quelle vitesse elle grandit : combien de façons de ranger les 35 élèves d'une classe ?</p>`,
@@ -218,7 +218,7 @@ const ESCALES_CONT = [
 `,
       tests: [{ appels: [["factorielle(1)", "1"], ["factorielle(3)", "6"], ["factorielle(5)", "120"], ["factorielle(20)", "2432902008176640000"]] }],
       interdit: ["import"],
-      indices: ["k doit prendre les valeurs 1, 2, …, n : range(1, n + 1).", "À chaque tour : produit = produit * k."] },
+      indices: ["k doit prendre les valeurs 1, 2, …, n : attention aux deux bornes de range.", "Même schéma que pour une somme, avec un produit. Pourquoi part-on de 1, et non de 0 ?"] },
     { t: "qcm", titre: "Ce que Galois a changé",
       q: "Pourquoi dit-on que Galois a transformé l'algèbre, au-delà du problème du cinquième degré ?",
       choix: ["Il a trouvé la formule du cinquième degré.", "Il a montré qu'on peut étudier un problème par la structure de ses symétries, sans jamais calculer ses solutions.", "Il a résolu toutes les équations par ordinateur."], bon: 1,
@@ -254,12 +254,12 @@ const ESCALES_CONT = [
       texte: `<p>Georg <strong>Cantor</strong> naît en 1845 à Saint-Pétersbourg et fait toute sa carrière à l'université de Halle, en Allemagne. En 1874, il publie le résultat qui change tout : on peut numéroter les fractions, 1<sup>re</sup>, 2<sup>e</sup>, 3<sup>e</sup>… sans en oublier une seule, mais on ne peut pas numéroter tous les nombres réels. Il existe donc au moins deux infinis de tailles différentes.</p>
 <p>L'argument de la diagonale, que tu viens de manipuler, est une seconde preuve, plus simple, qu'il donne en 1891. Elle s'applique aux nombres réels parce qu'un nombre entre 0 et 1 s'écrit comme une suite infinie de chiffres.</p>
 <p>Cantor va plus loin : il construit une échelle sans fin d'infinis de plus en plus grands, et apprend à calculer avec eux.</p>
-<aside class="contexte"><strong>Une réception violente.</strong> L'infini « achevé » est alors suspect : depuis Aristote, on admet seulement que l'on peut toujours continuer, pas qu'une collection infinie existe d'un seul bloc. Leopold Kronecker, mathématicien influent de Berlin, combat les idées de Cantor et lui barre l'accès aux postes prestigieux. Cantor traverse à partir de 1884 de graves épisodes de dépression et meurt en 1918 dans une clinique de Halle. À cette date, sa théorie des ensembles est devenue le langage commun des mathématiques. David Hilbert parle du paradis que Cantor a créé, et dont nul ne doit pouvoir chasser les mathématiciens.</aside>
+<aside class="contexte"><strong>Une réception violente.</strong> L'infini « achevé » est alors suspect : depuis Aristote, on admet seulement que l'on peut toujours continuer, pas qu'une collection infinie existe d'un seul bloc. Leopold Kronecker, mathématicien influent de Berlin, combat les idées de Cantor et lui barre l'accès aux postes prestigieux. Cantor traverse à partir de 1884 de graves épisodes de dépression et meurt en 1918 dans une clinique de Halle. À cette date, sa théorie des ensembles est en passe de devenir le langage commun des mathématiques. David Hilbert parle du paradis que Cantor a créé, et dont nul ne doit pouvoir chasser les mathématiciens.</aside>
 <aside class="legende"><strong>Histoire ou légende ?</strong> On répète que « les mathématiques ont rendu Cantor fou ». Rien ne l'établit. Les historiens décrivent une maladie dépressive récurrente, que l'hostilité de ses collègues et des deuils familiaux ont sans doute aggravée, mais qu'ils n'expliquent pas. Galilée, dès 1638, avait remarqué qu'il y a autant de carrés parfaits que d'entiers ; il en avait conclu qu'on ne peut pas comparer les infinis. Cantor a osé conclure le contraire.</aside>` },
     { t: "qcm", titre: "Et les fractions ?",
       q: "Entre deux entiers, il y a une infinité de fractions. Y a-t-il plus de fractions que d'entiers ?",
       choix: ["Oui, infiniment plus.", "Non : on peut numéroter toutes les fractions, il y en a autant que d'entiers.", "On ne sait pas."], bon: 1,
-      retours: ["C'est ce que tout le monde croit d'abord, Cantor compris.", null, "On le sait depuis 1874."],
+      retours: ["C'est ce que l'on croit d'abord. Mais peut-on les numéroter ?", null, "On le sait depuis 1874."],
       expl: "On range les fractions par « taille » : d'abord celles dont numérateur et dénominateur ont pour somme 2, puis 3, puis 4… Chaque groupe est fini, donc on peut les numéroter l'une après l'autre sans en oublier. Les fractions ne sont pas plus nombreuses que les entiers. Les nombres réels, eux, le sont : ce sont les irrationnels, comme √2 et π, qui font la différence." },
     { t: "lecon", synthese: true, titre: "Fiche de l'escale",
       texte: `<p><strong>Le problème.</strong> Peut-on comparer la taille de deux collections infinies ?</p>
@@ -288,7 +288,7 @@ const ESCALES_CONT = [
     { t: "lecon", titre: "Une leçon à Göttingen",
       texte: `<p>David <strong>Hilbert</strong> est, dans les années 1920, le mathématicien le plus influent du monde. À Göttingen, il a fait de l'université le centre des mathématiques mondiales. Pendant l'hiver 1924-1925, il donne un cours sur l'infini et invente cet hôtel pour faire sentir à ses étudiants ce que Cantor a démontré.</p>
 <p>Il n'y a là aucun tour de magie. Dire que l'hôtel est complet, c'est dire que chaque chambre a un client. Dire qu'on peut loger quelqu'un de plus, c'est dire qu'il y a autant d'entiers à partir de 2 que d'entiers à partir de 1. Pour une collection finie, « complet » et « plus de place » veulent dire la même chose. Pour une collection infinie, non.</p>
-<p>C'est d'ailleurs une façon de définir l'infini : une collection est infinie quand on peut l'associer, élément par élément, à l'une de ses parties.</p>
+<p>C'est d'ailleurs une façon de définir l'infini : une collection est infinie quand on peut l'associer, élément par élément, à une partie d'elle-même plus petite que le tout, comme les entiers aux nombres pairs.</p>
 <aside class="contexte"><strong>La limite de l'hôtel.</strong> L'hôtel absorbe un client, un car infini, et même une infinité de cars infinis. Mais il ne peut pas loger un voyageur par nombre réel : Cantor a montré qu'il y en a trop pour qu'on puisse leur donner à chacun un numéro de chambre.</aside>
 <aside class="legende"><strong>Histoire ou légende ?</strong> Hilbert n'a jamais publié son hôtel. L'histoire est devenue célèbre grâce au physicien George Gamow, qui la raconte en 1947 dans un livre de vulgarisation. Le texte du cours de 1924-1925 n'a été édité qu'en 2013.</aside>` },
     { t: "qcm", titre: "Trois voyageurs d'un coup",
@@ -306,12 +306,12 @@ const ESCALES_CONT = [
 {
   id: "turing", an: 1936, date: "1936", lieu: "Cambridge, Angleterre", genre: "figure", niveau: "Dès la Seconde",
   titre: "Turing et la machine universelle", resume: "Un ruban, une tête de lecture, et tous les calculs possibles",
-  accroche: "Pour répondre à une question de logique, un étudiant de vingt-quatre ans imagine une machine. Elle n'existe que sur le papier. Tu en as une dans la poche.",
+  accroche: "Pour répondre à une question de logique, un chercheur de vingt-trois ans imagine une machine. Elle n'existe que sur le papier. Tu en as une dans la poche.",
   etapes: [
     { t: "lecon", titre: "Qu'est-ce que calculer ?",
       texte: `<p>En 1928, David Hilbert pose une question à tous les mathématiciens : existe-t-il un procédé mécanique, applicable sans réfléchir, qui permette de décider si n'importe quel énoncé mathématique est démontrable ? La question porte un nom allemand : <em>Entscheidungsproblem</em>, le problème de la décision.</p>
 <p>Pour y répondre, il faut d'abord dire ce qu'est un « procédé mécanique ». Tout le monde en a une idée vague. Personne n'en a de définition.</p>
-<p>En 1936, Alan <strong>Turing</strong>, étudiant à Cambridge, en propose une. Il observe ce que fait une personne qui calcule sur du papier : elle regarde un symbole, elle en écrit un autre, elle déplace son regard, elle change d'état d'esprit selon ce qu'elle vient de lire. Il réduit tout cela à une machine imaginaire d'une simplicité extrême.</p>` },
+<p>En 1936, Alan <strong>Turing</strong>, jeune chercheur à Cambridge, en propose une. Il observe ce que fait une personne qui calcule sur du papier : elle regarde un symbole, elle en écrit un autre, elle déplace son regard, elle change d'état d'esprit selon ce qu'elle vient de lire. Il réduit tout cela à une machine imaginaire d'une simplicité extrême.</p>` },
     { t: "quiz", titre: "Fais tourner la machine", widget: "turing",
       intro: "La machine a un ruban divisé en cases, une tête qui lit une case à la fois, et une table de règles. À chaque pas, elle lit un symbole, en écrit un, se déplace d'une case ou s'arrête. Rien d'autre. Essaie les deux programmes.",
       questions: [
@@ -346,7 +346,7 @@ const ESCALES_CONT = [
     return resultat
 `,
       tests: [{ appels: [["inverser('1011')", "'0100'"], ["inverser('000')", "'111'"], ["inverser('1')", "'0'"], ["inverser('0110')", "'1001'"]] }],
-      indices: ["La boucle lit le ruban symbole après symbole, comme la tête de la machine.", "Si le symbole est \"0\", on ajoute \"1\" au résultat ; sinon, on ajoute \"0\".", "resultat = resultat + \"1\""] },
+      indices: ["La boucle lit le ruban symbole après symbole, comme la tête de la machine.", "Si le symbole est \"0\", on ajoute \"1\" au résultat ; sinon, on ajoute \"0\".", "Le signe + met deux textes bout à bout."] },
     { t: "qcm", titre: "Ce qu'aucune machine ne fera",
       q: "Turing démontre qu'aucun programme ne peut examiner n'importe quel autre programme et dire à coup sûr s'il finira par s'arrêter. Qu'est-ce que cela signifie ?",
       choix: ["Que les ordinateurs de 1936 étaient trop lents.", "Qu'il existe des questions bien posées auxquelles aucun calcul, sur aucune machine, ne peut répondre dans tous les cas.", "Que les programmes ne s'arrêtent jamais."], bon: 1,
@@ -379,7 +379,7 @@ const ESCALES_CONT = [
       questions: [
         { q: "Exposant 2, a = 5 et b = 12. Quelle valeur de c convient ?", choix: ["13", "17", "Aucune"], bon: 0, expl: "25 + 144 = 169 = 13². Avec l'exposant 2, les solutions abondent : ce sont les triplets pythagoriciens, connus des Babyloniens." },
         { q: "Exposant 3, a = 9 et b = 10. Que trouve-t-on ?", choix: ["Une solution : 9³ + 10³ = 12³", "12³ + 1 : on rate d'une seule unité", "Un écart de plusieurs centaines"], bon: 1, expl: "729 + 1 000 = 1 729 et 12³ = 1 728. Si près, et pourtant raté. Ces presque-solutions passionnaient le mathématicien indien Ramanujan." },
-        { q: "Lance la recherche complète pour les exposants 3, 4 et 5. Que constates-tu ?", choix: ["Quelques solutions, très rares", "Aucune solution, seulement des presque-solutions", "Des solutions pour 4, aucune pour 3 et 5"], bon: 1, expl: "Aucune solution jusqu'à 60. Les ordinateurs ont poussé la recherche infiniment plus loin, sans jamais en trouver." },
+        { q: "Lance la recherche complète pour les exposants 3, 4 et 5. Que constates-tu ?", choix: ["Quelques solutions, très rares", "Aucune solution, seulement des presque-solutions", "Des solutions pour 4, aucune pour 3 et 5"], bon: 1, expl: "Aucune solution jusqu'à 60. Les ordinateurs ont poussé la recherche beaucoup plus loin, sans jamais en trouver." },
         { q: "Une recherche qui ne trouve aucune solution jusqu'à un milliard démontre-t-elle le théorème ?", choix: ["Oui, un milliard d'essais suffit", "Non : une solution pourrait exister plus loin", "Oui, si l'ordinateur ne s'est pas trompé"], bon: 1, expl: "Il y a une infinité d'entiers. Aucune recherche, aussi longue soit-elle, ne remplace une démonstration valable pour tous." },
       ] },
     { t: "lecon", titre: "Trois siècles et demi de cas particuliers",
@@ -387,12 +387,12 @@ const ESCALES_CONT = [
 <p>Ensuite, on avance exposant par exposant :</p>
 <ul>
 <li>en 1770, <strong>Euler</strong> traite les cubes ;</li>
-<li>vers 1820, <strong>Sophie Germain</strong> élabore un plan d'attaque pour tous les exposants premiers et obtient un résultat valable pour une infinité d'entre eux, sous une condition ; Legendre le publie en 1823 dans une note de bas de page ;</li>
+<li>vers 1820, <strong>Sophie Germain</strong> élabore un plan d'attaque pour tous les exposants premiers et obtient le premier résultat général : un cas entier du théorème, pour tous les exposants premiers inférieurs à 100 ; Legendre le publie dans une note de bas de page ;</li>
 <li>en 1825, Dirichlet et Legendre règlent l'exposant 5 ; en 1839, Lamé règle l'exposant 7 ;</li>
 <li>en 1847, <strong>Kummer</strong> invente de nouveaux nombres et traite d'un coup une grande famille d'exposants, mais pas tous.</li>
 </ul>
-<p>Au XX<sup>e</sup> siècle, le problème change de visage. En 1984, Gerhard Frey remarque qu'une solution de l'équation de Fermat fabriquerait une courbe très étrange. En 1986, Ken Ribet démontre que cette courbe contredirait une conjecture formulée dans les années 1950 par les Japonais Taniyama et Shimura. Démontrer cette conjecture suffirait donc à démontrer Fermat.</p>
-<p>Le 23 juin 1993, à Cambridge, le Britannique <strong>Andrew Wiles</strong> annonce qu'il l'a démontrée, assez du moins pour conclure. En relisant son manuscrit, les spécialistes trouvent une faille. Wiles la contourne le 19 septembre 1994, avec son ancien élève Richard Taylor. La démonstration paraît en 1995 : un article de 129 pages, plus un article de Taylor et Wiles.</p>
+<p>Au XX<sup>e</sup> siècle, le problème change de visage. En 1984, Gerhard Frey remarque qu'une solution de l'équation de Fermat fabriquerait une courbe très étrange. En 1986, Ken Ribet démontre que cette courbe contredirait une conjecture formulée dans les années 1950 et 1960 par les Japonais Taniyama et Shimura. Démontrer cette conjecture suffirait donc à démontrer Fermat.</p>
+<p>Le 23 juin 1993, à Cambridge, le Britannique <strong>Andrew Wiles</strong> annonce qu'il l'a démontrée, assez du moins pour conclure. En relisant son manuscrit, les spécialistes trouvent une faille. Wiles la contourne le 19 septembre 1994, avec son ancien élève Richard Taylor. La démonstration paraît en 1995 : un article de Wiles et un second, plus court, de Taylor et Wiles, soit 129 pages en tout.</p>
 <aside class="legende"><strong>Histoire ou légende ?</strong> Fermat avait-il vraiment une démonstration ? Presque sûrement pas. Il n'en reparle jamais, alors qu'il expose plusieurs fois sa preuve du cas des puissances quatrièmes. Et celle de Wiles utilise des outils inventés trois siècles après lui. Wiles, de son côté, a raconté avoir découvert le problème à dix ans, dans un livre de bibliothèque, et s'être promis de le résoudre. Ce récit est le sien : on n'a que son témoignage, mais il n'a jamais été contredit.</aside>` },
     { t: "ordre", texte: true, titre: "Remettre l'histoire dans l'ordre", q: "Range ces événements du plus ancien au plus récent.",
       lignes: ["Fermat écrit sa note dans la marge de Diophante.", "Euler démontre le cas des cubes.", "Sophie Germain s'attaque à tous les exposants premiers.", "Kummer règle une grande famille d'exposants.", "Ribet relie Fermat à la conjecture de Taniyama et Shimura.", "Wiles annonce sa démonstration à Cambridge.", "Wiles et Taylor comblent la faille.", "Un ordinateur vérifie la démonstration ligne à ligne."],
@@ -400,7 +400,7 @@ const ESCALES_CONT = [
     { t: "lecon", titre: "Démontrer, puis faire vérifier",
       texte: `<p>Une démonstration de 129 pages, appuyée sur des centaines d'autres articles, peu de gens au monde peuvent la lire en entier. La faille de 1993 a été repérée par des relecteurs humains. Comment être sûr qu'il n'en reste aucune ?</p>
 <p>Depuis quelques années, on peut confier la vérification à un <strong>assistant de preuve</strong>, comme le logiciel <strong>Lean</strong>. On y réécrit chaque étape dans un langage si précis qu'un programme peut contrôler qu'elle découle des précédentes, jusqu'aux axiomes. Le programme ne comprend rien et ne devine rien : il refuse tout pas qui n'est pas justifié. C'est un calcul mécanique, au sens de Turing.</p>
-<p>Traduire ainsi la preuve de Wiles paraissait un travail de plusieurs années. En 2024, le mathématicien Kevin Buzzard lance à Londres un projet collectif pour y parvenir. En septembre 2026, l'entreprise Anthropic annonce que son IA Claude, organisée en dizaines d'agents travaillant en parallèle, a produit en 11 jours une version complète vérifiée par Lean : environ 13 millions de lignes et près de 30 000 théorèmes intermédiaires. En novembre 2026, une équipe de 1 000 agents de Claude Fable 5.2 refait le travail en une trentaine d'heures.</p>
+<p>Traduire ainsi la preuve de Wiles paraissait un travail de plusieurs années. En 2024, le mathématicien Kevin Buzzard lance à Londres un projet collectif pour y parvenir. En septembre 2026, l'entreprise Anthropic annonce que son IA Claude, organisée en dizaines d'agents travaillant en parallèle, a produit en 11 jours une version complète vérifiée par Lean : environ 13 millions de lignes et près de 30 000 théorèmes intermédiaires. En novembre 2026, la même entreprise annonce que 1 000 agents d'une version plus récente, Claude Fable 5.2, ont refait le travail en une trentaine d'heures, à partir d'un plan et de 47 lemmes déjà démontrés.</p>
 <aside class="legende"><strong>Histoire ou légende ?</strong> « L'IA a démontré le théorème de Fermat. » C'est faux. La démonstration est celle de Wiles et Taylor. Ce que les machines ont fait, c'est la <em>traduire</em> dans un langage que Lean peut contrôler. Ce qui est garanti, c'est que la démonstration ne contient aucune faille, et ce n'est pas rien. Mais l'idée vient des humains, et c'est Lean, pas l'IA, qui joue le rôle de juge.</aside>
 <aside class="contexte"><strong>Deux machines, deux rôles.</strong> L'IA produit du texte plausible, et peut se tromper. Le vérificateur ne produit rien, mais il ne laisse passer aucune erreur. C'est l'association des deux qui donne un résultat sûr.</aside>` },
     { t: "code", titre: "Chasser les solutions", d: 2,
@@ -425,12 +425,12 @@ const ESCALES_CONT = [
     return liste
 `,
       tests: [{ appels: [["solutions(2, 15)", "[(3, 4, 5), (5, 12, 13), (6, 8, 10), (9, 12, 15)]"], ["solutions(2, 10)", "[(3, 4, 5), (6, 8, 10)]"], ["solutions(3, 30)", "[]"]] }],
-      indices: ["Les trois boucles parcourent déjà tous les triplets possibles : il reste à tester l'égalité.", "En Python, a puissance n s'écrit a**n.", "if a**n + b**n == c**n: liste.append((a, b, c))"] },
+      indices: ["Les trois boucles parcourent déjà tous les triplets possibles : il reste à tester l'égalité.", "En Python, a puissance n s'écrit a**n.", "Quand l'égalité est vraie, on ajoute un triplet à la liste : append((…, …, …)), avec deux paires de parenthèses."] },
     { t: "qcm", titre: "Le piège des grands nombres",
-      q: "En 1769, Euler conjecture qu'il faut au moins cinq puissances cinquièmes pour obtenir une puissance cinquième par addition. En 1966, deux chercheurs américains, Lander et Parkin, lancent une recherche par ordinateur et trouvent 27⁵ + 84⁵ + 110⁵ + 133⁵ = 144⁵. Que montre cet épisode ?",
+      q: "En 1769, Euler conjecture qu'il faut au moins cinq puissances cinquièmes pour obtenir une puissance cinquième par addition. En 1966, deux chercheurs américains, Lander et Parkin, lancent une recherche par ordinateur et trouvent quatre puissances cinquièmes dont la somme est une puissance cinquième. Que montre cet épisode ?",
       choix: ["Qu'une conjecture vérifiée sur beaucoup d'exemples peut être fausse.", "Qu'Euler s'est trompé dans un calcul.", "Que le théorème de Fermat est faux pour l'exposant 5."], bon: 0,
       retours: [null, "Euler n'a pas fait d'erreur de calcul : il a généralisé à partir de cas qui marchaient.", "Fermat parle de deux puissances, pas de quatre : son théorème n'est pas touché."],
-      expl: "Un seul contre-exemple suffit à réfuter une affirmation générale, et un ordinateur peut le trouver. Mais aucune liste d'exemples, si longue soit-elle, ne démontre qu'une affirmation est toujours vraie. Pour Fermat, il fallait une démonstration : l'ordinateur n'est intervenu qu'ensuite, pour la vérifier." },
+      expl: "Un seul contre-exemple suffit à réfuter une affirmation générale, et un ordinateur peut le trouver. Mais aucune liste d'exemples, si longue soit-elle, ne démontre qu'une affirmation est toujours vraie. Pour Fermat, il fallait une démonstration : l'ordinateur n'est intervenu qu'ensuite, pour la vérifier. Tu peux retrouver l'égalité de Lander et Parkin dans les Problèmes." },
     { t: "lecon", synthese: true, titre: "Fiche de l'escale",
       texte: `<p><strong>L'énoncé.</strong> Pour tout entier <span class="m">n</span> ≥ 3, l'équation <span class="m">a</span><sup><span class="m">n</span></sup> + <span class="m">b</span><sup><span class="m">n</span></sup> = <span class="m">c</span><sup><span class="m">n</span></sup> n'a pas de solution en entiers strictement positifs. Pour <span class="m">n</span> = 2, il y en a une infinité.</p>
 <p><strong>L'histoire.</strong> Note de Fermat vers 1637, publiée par son fils en 1670. Cas particuliers : Fermat (4), Euler (3), Sophie Germain, Dirichlet et Legendre (5), Lamé (7), Kummer. Démonstration complète : Wiles et Taylor, publiée en 1995.</p>
@@ -472,7 +472,7 @@ if (typeof LEXIQUE !== "undefined") LEXIQUE.push(
   { t: "Zéro", c: "brahmagupta", d: "Signe qui marque une place vide dans l'écriture d'un nombre, et nombre à part entière avec ses règles de calcul depuis Brahmagupta." },
   { t: "Brahmagupta", c: "brahmagupta", d: "Astronome et mathématicien indien (598 à 668 environ). En 628, il donne les premières règles de calcul avec le zéro et les nombres négatifs." },
   { t: "Compléter le carré", c: "alkhwarizmi", d: "Ajouter des deux côtés d'une équation ce qu'il faut pour que x² + bx devienne un carré : (x + b/2)². C'est la forme canonique." },
-  { t: "Algèbre", c: "alkhwarizmi", d: "Mot venu de l'arabe al-jabr, « la restauration », opération qui fait passer un terme d'un côté à l'autre d'une égalité, dans le titre du livre d'al-Khwarizmi." },
+  { t: "Algèbre", c: "alkhwarizmi", d: "Mot venu de l'arabe al-jabr, « la restauration », opération qui fait disparaître un terme retranché en l'ajoutant des deux côtés d'une égalité, dans le titre du livre d'al-Khwarizmi." },
   { t: "Algorithme", c: "alkhwarizmi", d: "Suite d'instructions précises qui mène au résultat. Le mot vient du nom latinisé d'al-Khwarizmi." },
   { t: "Al-Khwarizmi", c: "alkhwarizmi", d: "Savant de Bagdad (vers 780 à 850). Il classe les équations du second degré, donne une méthode pour chaque type et la justifie par une figure." },
   { t: "Chiffres romains", c: "fibonacci", d: "Écriture des nombres où chaque signe a une valeur fixe (I, V, X, L, C, D, M). Commode pour noter, impraticable pour poser une opération." },
@@ -488,7 +488,7 @@ if (typeof LEXIQUE !== "undefined") LEXIQUE.push(
   { t: "Pierre de Fermat", c: "partis", d: "Magistrat à Toulouse et mathématicien (vers 1607 à 1665). Il résout le problème des partis en dénombrant les fins de partie possibles." },
   { t: "Tangente", c: "newton", d: "Droite qui frôle une courbe en un point. Près de ce point, la courbe et sa tangente se confondent presque ; la pente de la tangente est le nombre dérivé." },
   { t: "Méthode de Newton", c: "newton", d: "Pour résoudre f(x) = 0 : remplacer plusieurs fois x par x − f(x) ÷ f′(x), le point où la tangente coupe l'axe." },
-  { t: "Isaac Newton", c: "newton", d: "Savant anglais (1642-1727). Il invente, en même temps que Leibniz, le calcul des dérivées et des intégrales, et formule la loi de la gravitation." },
+  { t: "Isaac Newton", c: "newton", d: "Savant anglais (1642-1727). Il invente, indépendamment de Leibniz, le calcul des dérivées et des intégrales, et formule la loi de la gravitation." },
   { t: "Factorielle", c: "galois", d: "Produit 1 × 2 × … × n : le nombre de façons de ranger n objets. La factorielle de 5 vaut 120." },
   { t: "Permutation", c: "galois", d: "Façon de ranger des objets dans un certain ordre, ou mouvement qui les échange entre eux." },
   { t: "Évariste Galois", c: "galois", d: "Mathématicien français (1811-1832). Il explique quelles équations se résolvent par une formule en étudiant les échanges possibles entre leurs solutions." },
@@ -496,7 +496,7 @@ if (typeof LEXIQUE !== "undefined") LEXIQUE.push(
   { t: "Argument de la diagonale", c: "cantor", d: "Preuve de Cantor : à partir de n'importe quelle liste de suites, on fabrique une suite qui diffère de la n-ième au rang n, donc absente de la liste." },
   { t: "Georg Cantor", c: "cantor", d: "Mathématicien allemand (1845-1918), créateur de la théorie des ensembles. Il montre qu'il existe plusieurs tailles d'infini." },
   { t: "Hôtel de Hilbert", c: "hilbert", d: "Hôtel imaginaire aux chambres en nombre infini, toutes occupées, qui peut pourtant accueillir de nouveaux clients en décalant les anciens." },
-  { t: "David Hilbert", c: "hilbert", d: "Mathématicien allemand (1862-1943), figure dominante de son époque. Ses listes de problèmes ont orienté la recherche du XXe siècle." },
+  { t: "David Hilbert", c: "hilbert", d: "Mathématicien allemand (1862-1943), figure dominante de son époque. Sa liste de 23 problèmes, commencée en 1900, a orienté la recherche du XXe siècle." },
   { t: "Machine de Turing", c: "turing", d: "Machine imaginaire : un ruban, une tête qui lit et écrit un symbole à la fois, une table de règles. Elle définit ce qu'est un calcul." },
   { t: "Problème de l'arrêt", c: "turing", d: "Aucun programme ne peut dire, pour tout programme, s'il finira par s'arrêter. Démontré par Turing en 1936." },
   { t: "Alan Turing", c: "turing", d: "Mathématicien britannique (1912-1954). Il définit la notion de calcul, conçoit les machines qui décryptent Enigma et pose la question de l'intelligence des machines." },

@@ -131,12 +131,12 @@ def doubler(p, P):
 `,
         tests: [{ appels: [["doubler(3, 2 * sqrt(3))", "(3.1058285412302493, 3.215390309173473)"], ["doubler(2 * sqrt(2), 4)", "(3.0614674589207183, 3.313708498984761)"], ["doubler(2, 4)", "(2.309401076758503, 2.6666666666666665)"]] }],
         requis: ["sqrt"],
-        indices: ["Calcule P2 en premier : la formule de p2 a besoin de sa valeur.", "P2 = 2 * p * P / (p + P). Attention aux parenthèses autour de la somme.", "p2 = sqrt(p * P2) : c'est le nouveau P2 qu'il faut utiliser, pas l'ancien P."] },
+        indices: ["Calcule P2 en premier : la formule de p2 a besoin de sa valeur.", "Traduis la première formule. Une fraction dont le dénominateur est une somme demande des parenthèses.", "Dans la seconde formule, quel périmètre circonscrit faut-il utiliser : l'ancien ou le nouveau ?"] },
       { t: "lecon", titre: "Et après 96 côtés ?",
         texte: `<p>Rien n'oblige à s'arrêter à 96. Le programme ci-dessous part des hexagones et double tant qu'on le lui demande. Lance-le, puis remplace 96 par un nombre plus grand.</p>
-<p>La méthode d'Archimède reste la seule connue pendant près de dix-neuf siècles. Ceux qui veulent plus de chiffres doublent plus longtemps :</p>
+<p>Les polygones restent l'outil de référence pendant près de dix-neuf siècles. Ceux qui veulent plus de chiffres doublent plus longtemps :</p>
 <ul>
-<li>en Chine, on attribue à <strong>Liu Hui</strong> (263) un calcul poussé jusqu'à 3 072 côtés, qui donne 3,1416 ;</li>
+<li>en Chine, <strong>Liu Hui</strong> (263) a la même idée, sans doute sans connaître Archimède ; on lui attribue un calcul poussé jusqu'à 3 072 côtés, qui donne 3,1416 ;</li>
 <li>vers 480, <strong>Zu Chongzhi</strong> établit 3,1415926 &lt; <span class="m">π</span> &lt; 3,1415927, un record qui tient près de mille ans ;</li>
 <li>à Samarcande, <strong>al-Kashi</strong> (1424) atteint 16 chiffres après la virgule avec un polygone de 3 × 2<sup>28</sup> côtés, soit plus de 800 millions ;</li>
 <li>aux Pays-Bas, <strong>Ludolph van Ceulen</strong> y consacre une bonne partie de sa vie et obtient 35 chiffres, publiés après sa mort en 1610.</li>
@@ -161,7 +161,7 @@ while n <= 96:
         texte: `<p><strong>Le problème.</strong> Connaître le périmètre d'un cercle de diamètre 1, c'est-à-dire <span class="m">π</span>, alors qu'aucune mesure n'est exacte.</p>
 <p><strong>La méthode.</strong> Encadrer le cercle par un polygone inscrit (plus court) et un polygone circonscrit (plus long), puis doubler le nombre de côtés pour resserrer l'encadrement.</p>
 <p><strong>Le résultat.</strong> Avec 96 côtés : 3 + <span class="frac"><span>10</span><span>71</span></span> &lt; <span class="m">π</span> &lt; 3 + <span class="frac"><span>1</span><span>7</span></span>, soit deux chiffres sûrs après la virgule.</p>
-<p><strong>Le contexte.</strong> Archimède, Syracuse, vers 250 av. J.-C., traité <em>De la mesure du cercle</em>. Méthode reprise par Liu Hui, Zu Chongzhi, al-Kashi et van Ceulen.</p>
+<p><strong>Le contexte.</strong> Archimède, Syracuse, vers 250 av. J.-C., traité <em>De la mesure du cercle</em>. Des polygones encore chez Liu Hui et Zu Chongzhi en Chine, al-Kashi à Samarcande, van Ceulen aux Pays-Bas.</p>
 <p><strong>Je sais…</strong></p><ul class="je-sais"><li>expliquer pourquoi le polygone inscrit donne une borne inférieure de π</li><li>lire un encadrement et dire quels chiffres sont certains</li><li>distinguer une valeur approchée d'un encadrement démontré</li><li>situer Archimède dans le temps et dans l'espace</li></ul>` },
     ] },
   ]
@@ -223,7 +223,7 @@ ${FIG_GRAPHE_KONIGSBERG}
     return impairs == 0 or impairs == 2
 `,
         tests: [{ appels: [["promenade_possible([5, 3, 3, 3])", "False"], ["promenade_possible([3, 2, 3, 2])", "True"], ["promenade_possible([4, 4, 4, 4, 4])", "True"], ["promenade_possible([3, 3, 4, 4, 2])", "True"], ["promenade_possible([3, 3, 3, 3])", "False"]] }],
-        indices: ["Un entier d est impair quand le reste de sa division par 2 vaut 1 : d % 2 == 1.", "À la fin de la boucle, la promenade est possible si impairs vaut 0 ou 2.", "return impairs == 0 or impairs == 2"] },
+        indices: ["Un entier est impair quand le reste de sa division par 2 vaut 1. Quel opérateur donne ce reste ?", "À la fin de la boucle, la promenade est possible si impairs vaut 0 ou 2.", "Deux cas conviennent : quel mot de Python relie deux conditions dont une seule suffit ?"] },
       { t: "lecon", titre: "Ce que les ponts sont devenus",
         texte: `<p>Euler pense avoir réglé une curiosité. Il vient d'ouvrir une branche des mathématiques où l'on étudie les liaisons sans s'occuper des distances : la <strong>théorie des graphes</strong>.</p>
 <p>Elle est aujourd'hui partout. Un réseau social est un graphe dont les sommets sont des personnes. Un calcul d'itinéraire cherche un chemin dans le graphe des routes. Et la question de Königsberg elle-même se pose chaque matin : un camion de collecte ou une saleuse doit passer dans chaque rue en repassant le moins possible aux mêmes endroits. Ce problème, formulé en 1960 par le mathématicien chinois Guan Meigu, porte le nom de « problème du postier chinois ».</p>
@@ -278,7 +278,7 @@ ${TABLE_MONTY}
         expl: "Sur 300 parties, tu choisis la voiture 100 fois, et le présentateur montre alors forcément une chèvre. Tu choisis une chèvre 200 fois, et il montre la voiture une fois sur deux, soit 100 parties à écarter. Restent 200 parties où une chèvre apparaît : 100 où garder gagne, 100 où changer gagne. La même scène, vue de l'extérieur, ne donne pas la même probabilité selon ce que sait celui qui ouvre la porte." },
       { t: "code", titre: "Le jeu en une fonction", d: 1,
         caches: ["gagne(2, 2, False)", "gagne(2, 3, True)", "gagne(3, 3, True)", "gagne(1, 3, False)"],
-        enonce: `<p>Les portes sont numérotées 1, 2 et 3. Écris la fonction <code>gagne(voiture, choix, changer)</code> :</p><ul><li><code>voiture</code> est le numéro de la porte qui cache la voiture ;</li><li><code>choix</code> est le numéro de la porte choisie au départ ;</li><li><code>changer</code> vaut <code>True</code> si le joueur change de porte, <code>False</code> s'il garde la sienne.</li></ul><p>La fonction renvoie <code>True</code> si le joueur repart avec la voiture, <code>False</code> sinon. Tu n'as pas besoin de savoir quelle porte le présentateur ouvre : relis les deux dernières questions de l'étape précédente.</p>`,
+        enonce: `<p>Les portes sont numérotées 1, 2 et 3. Écris la fonction <code>gagne(voiture, choix, changer)</code> :</p><ul><li><code>voiture</code> est le numéro de la porte qui cache la voiture ;</li><li><code>choix</code> est le numéro de la porte choisie au départ ;</li><li><code>changer</code> vaut <code>True</code> si le joueur change de porte, <code>False</code> s'il garde la sienne.</li></ul><p>La fonction renvoie <code>True</code> si le joueur repart avec la voiture, <code>False</code> sinon. Tu n'as pas besoin de savoir quelle porte le présentateur ouvre : relis les deux dernières questions de l'étape « Mille parties d'un coup ».</p>`,
         depart: `def gagne(voiture, choix, changer):
     if changer:
         return True     # à corriger
@@ -292,7 +292,7 @@ ${TABLE_MONTY}
         return choix == voiture
 `,
         tests: [{ appels: [["gagne(1, 1, False)", "True"], ["gagne(1, 2, False)", "False"], ["gagne(1, 1, True)", "False"], ["gagne(3, 2, True)", "True"], ["gagne(2, 1, True)", "True"]] }],
-        indices: ["Sans changer, on gagne quand le premier choix est la bonne porte.", "En changeant, on gagne quand le premier choix n'était pas la bonne porte.", "choix == voiture vaut déjà True ou False : on peut le renvoyer directement."] },
+        indices: ["Sans changer, on gagne quand le premier choix est la bonne porte.", "En changeant, on gagne quand le premier choix n'était pas la bonne porte.", "Une comparaison vaut déjà True ou False : on peut la renvoyer directement, sans if."] },
       { t: "lecon", titre: "Simuler en Python",
         texte: `<p>Avec la fonction <code>gagne</code>, la simulation tient en quelques lignes. Lance le programme plusieurs fois : les fréquences changent un peu d'une exécution à l'autre, mais restent proches de 1/3 et de 2/3. Essaie ensuite avec 100 parties, puis avec 100 000.</p>`,
         code: `from random import randint
@@ -379,7 +379,7 @@ const DEFIS = { id: "defis", titre: "Problèmes", resume: "", etapes: [
     reponse: 84, indices: ["Appelle x l'âge cherché et additionne toutes les périodes de sa vie : leur somme vaut x.", "x/6 + x/12 + x/7 + 5 + x/2 + 4 = x.", "Sans équation : l'âge doit être divisible par 6, par 12 et par 7."],
     expl: "x/6 + x/12 + x/7 + 5 + x/2 + 4 = x donne 75x/84 + 9 = x, donc 9x/84 = 9 et x = 84. Diophante aurait vécu 84 ans.",
     histoire: `<aside class="legende"><strong>Histoire ou légende ?</strong> L'épigramme figure dans un recueil de devinettes attribué à Métrodore, compilé vers l'an 500, soit environ deux siècles et demi après Diophante. Rien ne prouve qu'elle dise vrai : on ignore à peu près tout de sa vie.</aside>` },
-  { t: "reponse", titre: "Le bambou brisé", ep: "moy", date: "Ier siècle", origine: "Chine, Les Neuf Chapitres", d: 2,
+  { t: "reponse", titre: "Le bambou brisé", ep: "ant", date: "Ier siècle", origine: "Chine, Les Neuf Chapitres", d: 2,
     accroche: "Un coup de vent, un bambou cassé, et le théorème de Pythagore sans Pythagore.",
     enonce: `<p>Un bambou haut de 10 <em>chi</em> est brisé par le vent. Il reste attaché à l'endroit de la cassure, et son sommet vient toucher le sol à 3 <em>chi</em> du pied.</p><p><strong>À quelle hauteur le bambou s'est-il cassé ?</strong></p>`,
     reponse: 4.55, tol: 0.006, indices: ["Fais un dessin : la partie restée debout, le sol et la partie couchée forment un triangle rectangle.", "Si la cassure est à la hauteur x, la partie tombée mesure 10 − x.", "x² + 3² = (10 − x)²."],
@@ -394,7 +394,7 @@ const DEFIS = { id: "defis", titre: "Problèmes", resume: "", etapes: [
   { t: "code", titre: "L'échiquier de Sissa", ep: "moy", date: "récit du XIIIe siècle", origine: "Légende indienne", d: 1,
     accroche: "Un grain sur la première case, deux sur la deuxième, quatre sur la troisième…",
     caches: ["total_grains(2)", "total_grains(10)", "total_grains(20)"],
-    enonce: `<p>Pour remercier l'inventeur du jeu d'échecs, un roi lui promet ce qu'il voudra. Le sage demande un grain de blé sur la première case de l'échiquier, deux sur la deuxième, quatre sur la troisième, et ainsi de suite en doublant jusqu'à la soixante-quatrième.</p><p>Écris la fonction <code>total_grains(cases)</code> qui renvoie le nombre total de grains posés sur les <code>cases</code> premières cases. Puis exécute <code>print(total_grains(64))</code> pour connaître la dette du roi.</p><aside class="legende"><strong>Histoire ou légende ?</strong> C'est une légende, dont la plus ancienne version connue est rapportée par l'historien Ibn Khallikan au XIII<sup>e</sup> siècle. Le total dépasse 18 milliards de milliards de grains, bien plus que tout le blé récolté dans l'histoire de l'humanité.</aside>`,
+    enonce: `<p>Pour remercier l'inventeur du jeu d'échecs, un roi lui promet ce qu'il voudra. Le sage demande un grain de blé sur la première case de l'échiquier, deux sur la deuxième, quatre sur la troisième, et ainsi de suite en doublant jusqu'à la soixante-quatrième.</p><p>Écris la fonction <code>total_grains(cases)</code> qui renvoie le nombre total de grains posés sur les <code>cases</code> premières cases. Puis exécute <code>print(total_grains(64))</code> pour connaître la dette du roi.</p><aside class="legende"><strong>Histoire ou légende ?</strong> C'est une légende, connue par des auteurs arabes dès le IX<sup>e</sup> siècle ; la version la plus célèbre est celle de l'historien Ibn Khallikan, au XIII<sup>e</sup>. Le total dépasse 18 milliards de milliards de grains, bien plus que tout le blé récolté dans l'histoire de l'humanité.</aside>`,
     depart: `def total_grains(cases):
     total = 0
     grains = 1      # grains sur la case en cours
@@ -410,9 +410,9 @@ const DEFIS = { id: "defis", titre: "Problèmes", resume: "", etapes: [
     return total
 `,
     tests: [{ appels: [["total_grains(1)", "1"], ["total_grains(3)", "7"], ["total_grains(8)", "255"], ["total_grains(64)", "18446744073709551615"]] }],
-    indices: ["Une boucle for qui tourne « cases » fois : à chaque tour, on ajoute les grains de la case, puis on double pour la case suivante.", "total = total + grains, puis grains = grains * 2.", "Remarque le résultat pour 3 cases (7) et 8 cases (255) : c'est toujours une puissance de 2, moins 1."] },
+    indices: ["Une boucle for qui tourne « cases » fois : à chaque tour, on ajoute les grains de la case, puis on double pour la case suivante.", "Deux variables changent à chaque tour. Laquelle faut-il modifier en premier ?", "Remarque le résultat pour 3 cases (7) et 8 cases (255) : c'est toujours une puissance de 2, moins 1."] },
   { t: "code", titre: "Les cent volailles", ep: "moy", date: "Ve siècle", origine: "Chine, Zhang Qiujian", d: 2,
-    accroche: "Cent pièces, cent volailles, trois prix. Un problème à plusieurs solutions, mille ans avant l'algèbre.",
+    accroche: "Cent pièces, cent volailles, trois prix. Un problème à plusieurs solutions, trois siècles avant l'algèbre d'al-Khwarizmi.",
     caches: ["len(cent_volailles())", "cent_volailles()[1]", "sum(cent_volailles()[2])"],
     enonce: `<p>Le traité de Zhang Qiujian pose ce problème : un coq coûte 5 pièces, une poule 3 pièces, et trois poussins coûtent 1 pièce. Avec 100 pièces, on achète exactement 100 volailles.</p><p><strong>Combien de coqs, de poules et de poussins ?</strong> Il y a plusieurs réponses possibles.</p><p>Écris la fonction <code>cent_volailles()</code> qui renvoie la liste de toutes les solutions, sous la forme de triplets <code>(coqs, poules, poussins)</code>, rangés par nombre de coqs croissant. Une solution peut ne contenir aucun coq.</p>`,
     depart: `def cent_volailles():
@@ -433,7 +433,7 @@ const DEFIS = { id: "defis", titre: "Problèmes", resume: "", etapes: [
     return solutions
 `,
     tests: [{ appels: [["cent_volailles()", "[(0, 25, 75), (4, 18, 78), (8, 11, 81), (12, 4, 84)]"]] }],
-    indices: ["Les poussins se vendent par trois : leur nombre doit être un multiple de 3 (poussins % 3 == 0).", "Le prix total est 5 * coqs + 3 * poules + poussins // 3.", "Pour ajouter une solution : solutions.append((coqs, poules, poussins))."] },
+    indices: ["Les poussins se vendent par trois : leur nombre doit être un multiple de 3 . Comment le tester ?", "Combien coûtent les poussins, si trois poussins valent une pièce ? Et le lot entier ?", "Une solution est un triplet : append((…, …, …)), avec deux paires de parenthèses."] },
   { t: "reponse", titre: "Le pari du chevalier de Méré", ep: "mod", date: "1654", origine: "Paris", d: 2,
     accroche: "Parier qu'un six sortira en quatre lancers : bonne ou mauvaise affaire ?",
     enonce: `<p>Le chevalier de Méré parie souvent qu'il obtiendra <strong>au moins un six en lançant quatre fois un dé</strong>. Le pari est à égalité : s'il gagne, on lui verse sa mise ; s'il perd, il la laisse.</p><p>Il est plus simple de calculer d'abord la probabilité de n'obtenir aucun six.</p><p><strong>Quelle est la probabilité qu'il gagne son pari ?</strong> Donne une valeur arrondie au centième.</p>`,
@@ -467,7 +467,7 @@ const DEFIS = { id: "defis", titre: "Problèmes", resume: "", etapes: [
 `,
     tests: [{ appels: [["duree_vol(1)", "0"], ["duree_vol(6)", "8"], ["duree_vol(7)", "16"], ["duree_vol(27)", "111"]] }],
     requis: ["while"],
-    indices: ["On ne sait pas d'avance combien de tours il faudra : c'est une boucle while n != 1.", "n est pair quand n % 2 == 0. Utilise n // 2 pour garder un entier.", "N'oublie pas de compter : etapes = etapes + 1 à chaque tour de boucle."] },
+    indices: ["On ne sait pas d'avance combien de tours il faudra : quelle boucle choisir, et avec quelle condition ?", "n est pair quand le reste de sa division par 2 est nul. Pour garder un entier, divise avec //.", "N'oublie pas de compter les étapes : une de plus à chaque tour, que n soit pair ou impair."] },
   { t: "code", titre: "Le paradoxe des anniversaires", ep: "cont", date: "1939", origine: "Richard von Mises", d: 3,
     accroche: "Dans ta classe, deux élèves ont-ils le même anniversaire ? C'est bien plus probable que tu ne le crois.",
     caches: ["meme_anniversaire(3)", "meme_anniversaire(30)", "meme_anniversaire(366)"],
@@ -484,7 +484,7 @@ const DEFIS = { id: "defis", titre: "Problèmes", resume: "", etapes: [
     return 1 - tous_differents
 `,
     tests: [{ appels: [["meme_anniversaire(1)", "0.0"], ["meme_anniversaire(2)", "0.002739726027397249"], ["meme_anniversaire(23)", "0.5072972343239857"], ["meme_anniversaire(50)", "0.9703735795779884"]] }],
-    indices: ["Une boucle for k in range(n) : au tour k, on multiplie par (365 − k) / 365.", "La fonction doit renvoyer la probabilité contraire : 1 − tous_differents.", "Une fois la fonction validée, compare meme_anniversaire(22) et meme_anniversaire(23)."] },
+    indices: ["Le premier facteur est 365/365, le deuxième 364/365… Quel est le facteur du tour numéro k, si k commence à 0 ?", "La fonction doit renvoyer la probabilité contraire : 1 − tous_differents.", "Une fois la fonction validée, compare meme_anniversaire(22) et meme_anniversaire(23)."] },
   { t: "qcm", titre: "Il suffit des petits exposants", ep: "mod", date: "XVIIe siècle", origine: "Toulouse, Fermat", d: 2,
     accroche: "Pour démontrer Fermat pour l'exposant 12, il n'y a rien de nouveau à faire.",
     q: "Supposons qu'il existe des entiers positifs a, b, c tels que a¹² + b¹² = c¹². Quelles équations auraient alors, elles aussi, une solution en entiers positifs ? Plusieurs réponses sont possibles.",
@@ -501,5 +501,5 @@ const DEFIS = { id: "defis", titre: "Problèmes", resume: "", etapes: [
     enonce: `<p>En 1769, Euler conjecture qu'une somme de quatre puissances cinquièmes ne peut jamais être une puissance cinquième. En 1966, un ordinateur trouve pourtant que</p><p class="formule">27<sup>5</sup> + 84<sup>5</sup> + 110<sup>5</sup> + 133<sup>5</sup> = <span class="m">c</span><sup>5</sup></p><p>pour un certain entier <span class="m">c</span>. <strong>Lequel ?</strong> Tu peux utiliser la calculatrice ou Python, mais un raisonnement sur le dernier chiffre suffit presque.</p>`,
     reponse: 144, indices: ["Une puissance cinquième se termine toujours par le même chiffre que le nombre lui-même : 7⁵ se termine par 7, 4⁵ par 4.", "Le dernier chiffre de c est donc celui de 7 + 4 + 0 + 3 = 14.", "c est un peu plus grand que 133 et se termine par 4."],
     expl: "La somme vaut 61 917 364 224 = 144⁵. Le chiffre des unités le laissait prévoir : 7 + 4 + 0 + 3 = 14, donc c se termine par 4, et c dépasse à peine 133. La conjecture d'Euler est réfutée par un seul exemple, trouvé par une recherche systématique.",
-    histoire: `<aside class="contexte"><strong>L'article le plus court.</strong> Leon Lander et Thomas Parkin publient leur découverte en 1966 dans le <em>Bulletin of the American Mathematical Society</em>. L'article tient en quelques lignes : l'égalité, et la mention de la recherche par ordinateur qui l'a trouvée.</aside>` },
+    histoire: `<aside class="contexte"><strong>Un article de quelques lignes.</strong> Leon Lander et Thomas Parkin publient leur découverte en 1966 dans le <em>Bulletin of the American Mathematical Society</em>. Il donne l'égalité, mentionne la recherche par ordinateur qui l'a trouvée, et s'arrête là.</aside>` },
 ] };

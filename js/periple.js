@@ -398,7 +398,7 @@ function etapeReponse(z, c, i, e) {
 function vueProblemes() {
   const jour = DEFIS.etapes.length ? defiDuJour() : -1, faits = DEFIS.etapes.filter((e, i) => S.faits[idEtape(DEFIS, i)]).length;
   app().innerHTML = `<section class="page problemes">
-    <header class="pb-tete"><h1>Problèmes</h1><p>Onze énigmes qui ont occupé des scribes, des marchands, des généraux et des académiciens. Pas de leçon ici : un énoncé, ta tête, parfois Python. Chaque problème résolu rapporte 50 points.</p>
+    <header class="pb-tete"><h1>Problèmes</h1><p>${["", "Une énigme"][DEFIS.etapes.length] || DEFIS.etapes.length + " énigmes"} qui ont occupé des scribes, des marchands et des académiciens. Pas de leçon ici : un énoncé, ta tête, parfois Python. Chaque problème résolu rapporte 50 points.</p>
     <p class="pb-score"><strong>${faits}</strong> sur ${DEFIS.etapes.length} résolus</p></header>
     <ol class="pb-liste">${DEFIS.etapes.map((e, i) => {
       const f = S.faits[idEtape(DEFIS, i)], duJour = i === jour && S.defiJour !== aujourdhui() && !f;
