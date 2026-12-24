@@ -310,9 +310,25 @@ function frise() {
   </svg></div>`;
 }
 
+/* L'escale où l'élève s'est arrêté : celle de sa dernière étape réussie ou, si elle est finie, la prochaine qui ne l'est pas. */
+function escaleEnCours() {
+  const liste = PARCOURS.flatMap(p => p.chapitres); let der = -1, jour = "";
+  // Dans S.faits, les étapes d'un même jour restent dans l'ordre où elles ont été réussies.
+  Object.keys(S.faits).forEach(k => { const i = liste.findIndex(c => c.id === k.split(".")[0]), j = S.faits[k].j || ""; if (i >= 0 && j >= jour) { der = i; jour = j; } });
+  if (der < 0) return prochainChapitre();
+  for (let k = 0; k < liste.length; k++) { const c = liste[(der + k) % liste.length]; if (dispo(c) && !avancement(c).fini) return c; }
+  return null;
+}
+
+const bilanEpoque = ep => { const n = ep.chapitres.length, f = ep.chapitres.filter(c => avancement(c).fini).length; return f === n ? `${n} escales, toutes terminées` : f ? `${f} escale${f > 1 ? "s" : ""} sur ${n} terminée${f > 1 ? "s" : ""}` : `${n} escales`; };
+
+/* Époques repliables : une seule est ouverte à l'arrivée. Ce que l'élève ouvre ou ferme lui-même est gardé jusqu'au rechargement de la page. */
+const EPOQUES_CHOIX = {};
+const epoqueOuverte = (ep, suite) => ep.id in EPOQUES_CHOIX ? EPOQUES_CHOIX[ep.id] : suite ? ep.chapitres.includes(suite) : ep === PARCOURS[0];
+
 let heroMinuterie = null;
 function vueAccueil() {
-  const suite = prochainChapitre(), commence = Object.keys(S.faits).length > 0, liste = ESCALES();
+  const suite = escaleEnCours(), commence = Object.keys(S.faits).length > 0, liste = ESCALES();
   const lien = suite ? `#/c/${suite.id}/${premierAFaire(suite)}` : "#/profil";
   app().innerHTML = `
   <section class="hero">
@@ -336,7 +352,8 @@ function vueAccueil() {
   </section>
   <section aria-labelledby="t-escales">
     <h2 id="t-escales" class="sr">Les escales</h2>
-    ${PARCOURS.filter(ep => ep.chapitres.length).map(ep => `<h3 class="ep-titre ep-${ep.id}"><span>${h(ep.titre)}</span> ${h(ep.sous)}</h3>
+    ${PARCOURS.filter(ep => ep.chapitres.length).map(ep => `<details class="ep-bloc ep-${ep.id}" data-ep="${ep.id}"${epoqueOuverte(ep, suite) ? " open" : ""}><summary><h3 class="ep-titre"><span>${h(ep.titre)}</span> ${h(ep.sous)}</h3>
+      <span class="ep-bilan">${bilanEpoque(ep)}</span><span class="ep-noms">${ep.chapitres.map(c => h(c.court || c.titre)).join(", ")}</span></summary>
     <ol class="escales">${ep.chapitres.map(c => {
       const a = avancement(c), s = etoilesChap(c);
       return `<li class="${c.genre} ep-${ep.id} ${a.fini ? "fait" : ""}"><a href="#/c/${c.id}/${premierAFaire(c)}">
@@ -344,8 +361,9 @@ function vueAccueil() {
         <span class="quoi"><span class="genre">${GENRES[c.genre]}</span><strong>${h(c.titre)}</strong><span class="accroche">${h(c.accroche)}</span>
           <span class="etat">${a.f > 0 ? `${a.f} étape${a.f > 1 ? "s" : ""} sur ${a.n} ${etoilesHtml(s.n ? Math.max(1, Math.round(3 * s.n / s.max)) : 0)}` : `${a.n} étapes`}<span class="niveau">${h(c.niveau)}</span></span></span>
         <span class="vignette">${VIGNETTES[c.id] || ""}</span></a></li>`;
-    }).join("")}</ol>`).join("")}
+    }).join("")}</ol></details>`).join("")}
   </section>`;
+  $$(".ep-bloc summary").forEach(s => { s.onclick = () => { const d = s.parentElement; EPOQUES_CHOIX[d.dataset.ep] = !d.open; }; });
   /* Un seul mouvement à l'arrivée : les polygones doublent leurs côtés, comme chez Archimède. */
   clearInterval(heroMinuterie);
   const poser = n => { if (!$(".hero-svg")) return clearInterval(heroMinuterie); $(".hero-svg").innerHTML = figArchimede(n); $(".hero-n").textContent = `${n} côtés`; $(".hero-enc").innerHTML = encadrement(n, 4).html; };

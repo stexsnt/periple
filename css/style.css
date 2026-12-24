@@ -880,9 +880,19 @@ figure.figure .graphe circle { fill: var(--fond); stroke: var(--soleil); }
 /* ============================================================
    Manipulations des escales ajoutées après le pilote (js/manips.js)
    ============================================================ */
-.ep-titre { margin: 2.6rem 0 0; font: 400 1.05rem var(--texte); font-style: italic; color: var(--encre2); display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1rem; }
+.ep-bloc { margin-top: 1.4rem; border-top: 1px solid var(--trait); }
+.ep-bloc summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem 1.2rem; align-items: baseline; padding: 1.3rem 2.6rem .4rem 0; position: relative; }
+.ep-bloc summary::-webkit-details-marker { display: none; }
+.ep-bloc summary::after { content: ""; position: absolute; right: .55rem; top: 2.15rem; width: .65rem; height: .65rem; border: solid var(--e); border-width: 0 3px 3px 0; transform: rotate(45deg); }
+.ep-bloc[open] summary::after { transform: rotate(-135deg); top: 2.45rem; }
+.ep-bloc summary:hover .ep-titre span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.ep-bilan { font: 600 1rem var(--ui); }
+.ep-noms { grid-column: 1 / -1; color: var(--encre2); max-width: 70ch; }
+.ep-bloc[open] .ep-noms { display: none; }
+.ep-titre { margin: 0; font: 400 1.05rem var(--texte); font-style: italic; color: var(--encre2); display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1rem; }
 .ep-titre span { font: 700 clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem) var(--titre); font-style: normal; color: var(--e); }
-.ep-titre + .escales { margin-top: 1rem; }
+.ep-bloc .escales { margin: 1rem 0 1.6rem; }
+@media (max-width: 620px) { .ep-bloc summary { grid-template-columns: minmax(0, 1fr); } }
 
 .mcarte { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem 2rem; padding: 1.2rem; border: 1px solid var(--trait); border-radius: 18px; background: var(--carte); max-width: 46rem; }
 .mcarte.heron, .mcarte.carre { grid-template-columns: minmax(0, 240px) minmax(0, 1fr); align-items: start; }
