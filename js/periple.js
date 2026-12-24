@@ -294,11 +294,12 @@ Object.assign(VIGNETTES, {
 
 function frise() {
   const pts = [...ESCALES().map(c => ({ an: c.an, date: c.date, nom: c.court || c.titre, genre: c.genre, c })), ...A_VENIR].sort((a, b) => a.an - b.an);
-  const PAS = 64, X0 = 56, W = X0 * 2 + PAS * (pts.length - 1), Y = 96;
-  return `<div class="chrono-defile" tabindex="0" role="group" aria-label="Frise chronologique des escales, de Babylone à aujourd'hui"><svg class="chrono" viewBox="0 0 ${W} 192" style="min-width:960px">
-    <path d="M${X0 - 34} ${Y}H${W - X0 + 34}" class="axe"/><path d="M${W - X0 + 34} ${Y}l-9-5v10z" class="pointe"/>
+  // Deux rangées : avec une trentaine d'escales, une seule ligne serait illisible.
+  const PAS = 64, X0 = 56, PAR = Math.ceil(pts.length / 2), W = X0 * 2 + PAS * (PAR - 1), Y0 = 96, H1 = 178;
+  return `<div class="chrono-defile" tabindex="0" role="group" aria-label="Frise chronologique des escales, de Babylone à aujourd'hui"><svg class="chrono" viewBox="0 0 ${W} ${192 + H1}" style="min-width:960px">
+    ${[Y0, Y0 + H1].map(Y => `<path d="M${X0 - 34} ${Y}H${W - X0 + 34}" class="axe"/><path d="M${W - X0 + 34} ${Y}l-9-5v10z" class="pointe"/>`).join("")}
     ${pts.map((p, k) => {
-      const x = X0 + k * PAS, haut = k % 2 === 0, mots = p.nom.split(" "), lignes = [""];
+      const Y = Y0 + (k < PAR ? 0 : H1), x = X0 + (k % PAR) * PAS, haut = (k % PAR) % 2 === 0, mots = p.nom.split(" "), lignes = [""];
       mots.forEach(m => { if ((lignes[lignes.length - 1] + " " + m).trim().length > 14) lignes.push(m); else lignes[lignes.length - 1] = (lignes[lignes.length - 1] + " " + m).trim(); });
       const y0 = haut ? Y - 34 - (lignes.length - 1) * 13 : Y + 44;
       const corps = `<path d="M${x} ${Y}V${haut ? Y - 22 : Y + 22}" class="tige"/><circle cx="${x}" cy="${Y}" r="${p.c ? 8 : 5}" class="pt ${p.genre} ${p.c ? (avancement(p.c).fini ? "fait" : "ouvert") : "avenir"}"/>
@@ -317,7 +318,7 @@ function vueAccueil() {
   <section class="hero">
     <div class="hero-texte">
       <h1>Refais les gestes qui ont fait les mathématiques.</h1>
-      <p>Dix-neuf escales, de Babylone à Princeton. À chaque escale, un problème à affronter, une méthode à essayer de tes mains, puis l'histoire de celles et ceux qui l'ont résolu.</p>
+      <p>Vingt-neuf escales, de Babylone à Princeton. À chaque escale, un problème à affronter, une méthode à essayer de tes mains, puis l'histoire de celles et ceux qui l'ont résolu.</p>
       <div class="hero-actions">
       <a class="btn gros" href="${lien}">${!suite ? "Voir mon profil" : commence ? `Reprendre : ${h(suite.titre)}` : "Commencer le voyage"}</a><a class="btn gros secondaire" href="#/problemes">Tenter un problème</a></div>
     </div>

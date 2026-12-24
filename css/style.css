@@ -1047,3 +1047,45 @@ dialog.projection form { margin-top: 1.2rem; }
 
 /* Pas de ligatures dans le code (règle placée en fin de fichier : « font » les rétablit) : >= doit s'afficher comme il se tape. */
 code, pre, textarea, .mono, [class*="code"], .ed, .ed * { font-variant-ligatures: none; }
+
+/* ---------- Escales des grands noms ---------- */
+.metat.court { min-height: 1.6em; }
+.metat b { color: var(--ciel); }
+.mcarte .btn .muet { margin-left: .35em; }
+.curseur { display: grid; gap: .1rem; font-family: var(--ui); }
+.curseur output { font-weight: 700; }
+.mcarte input[type="range"] { width: 100%; height: 2rem; margin: 0; accent-color: var(--ecaille); }
+.mcarte .defile { overflow-x: auto; }
+.mcarte.cone { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mcarte.cone .large { grid-column: 1 / -1; }
+.cone-profil .nappe { fill: color-mix(in srgb, var(--p1) 22%, transparent); stroke: var(--p1); stroke-width: 1.6; stroke-linejoin: round; }
+.cone-profil .bord { fill: none; stroke: var(--p1); stroke-width: 1.4; }
+.cone-profil .plan { stroke: var(--p2); stroke-width: 3; }
+.cone-courbe .section { fill: none; stroke: var(--p2); stroke-width: 2.6; stroke-linejoin: round; }
+.seg-fig .produit { stroke: var(--soleil); stroke-width: 6; opacity: .75; } .seg-fig .unite { stroke: var(--p1); stroke-width: 6; }
+.seg-fig .para { stroke: var(--p2); stroke-width: 2; } .seg-fig .para.deux { stroke-width: 2.6; }
+.seg-fig .pt { fill: var(--encre); }
+.tele-fig .vide { fill: none; stroke: var(--encre2); stroke-width: 1.2; }
+.tele-fig .t1 { fill: var(--p1); } .tele-fig .t0 { fill: var(--soleil); }
+.urne-fig .bande { fill: color-mix(in srgb, var(--soleil) 40%, transparent); } .urne-fig .pt { fill: var(--p1); }
+.dep-fig .vp, .dep-leg .vp::before { fill: var(--p2); background: var(--p2); } .dep-fig .fn, .dep-leg .fn::before { fill: var(--p3); background: var(--p3); }
+.dep-fig .fp, .dep-leg .fp::before { fill: var(--soleil); background: var(--soleil); } .dep-fig .vn, .dep-leg .vn::before { fill: color-mix(in srgb, var(--encre2) 45%, transparent); background: color-mix(in srgb, var(--encre2) 45%, transparent); }
+.dep-leg span::before { width: .75em; height: .75em; border: 0; border-radius: 50%; }
+.table-fig .plausible { fill: color-mix(in srgb, var(--p1) 35%, transparent); stroke: var(--p1); stroke-width: 1.6; }
+.table-fig .mon-trait { stroke: var(--p2); stroke-width: 2.6; } .table-fig .vrai-trait { stroke: var(--ecaille); stroke-width: 2.6; stroke-dasharray: 6 4; }
+.residus { overflow-x: auto; } .residus table { display: table; width: auto; overflow: visible; margin: 0; font-variant-numeric: tabular-nums; } .residus td { text-align: center; min-width: 2.1rem; }
+.residus th { white-space: nowrap; position: sticky; left: 0; background: var(--carte); }
+.residus td.r0 { font-weight: 700; } .residus td.r1 { font-weight: 700; background: color-mix(in srgb, var(--p1) 30%, transparent); } .residus td.rm { font-weight: 700; background: color-mix(in srgb, var(--p2) 30%, transparent); }
+.serie-fig .exacte { fill: none; stroke: var(--encre2); stroke-width: 2; stroke-dasharray: 5 5; } .serie-fig .approche { fill: none; stroke: var(--p2); stroke-width: 2.8; }
+.noe-fig svg { max-height: 20rem; }
+.noe-fig .trajet { fill: none; stroke: var(--encre2); stroke-width: 1.6; stroke-dasharray: 4 4; } .noe-fig .pos { fill: var(--p1); } .noe-fig .cc { fill: var(--carte); font-size: 13px; } .noe-fig .etoile { fill: var(--soleil); }
+.noe-t th:first-child { text-align: left; }
+.sys-n { margin: 0; font: 700 3rem/1.1 var(--titre); text-align: center; overflow-wrap: anywhere; }
+.sys-suite { margin: 0; text-align: center; color: var(--encre2); min-height: 1.6em; }
+.sys-buts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-family: var(--ui); }
+.sys-buts li::before { content: "○ "; } .sys-buts li.ok { font-weight: 700; } .sys-buts li.ok::before { content: "✓ "; color: var(--ecaille); }
+@media (max-width: 620px) {
+  .mcarte.cone { gap: 1rem .6rem; } .mcarte.cone .mtitre { font-size: .95rem; }
+  .seg-fig .cote { font-size: 23px; } .tele-fig .gradu, .urne-fig .gradu, .table-fig .gradu, .serie-fig .gradu { font-size: 19px; }
+  .tele-fig ~ .mtable { font-size: .82rem; } .tele-fig ~ .mtable th, .tele-fig ~ .mtable td { padding: .35rem .25rem; } .noe-t { font-size: .78rem; } .noe-t th, .noe-t td { padding: .35rem .14rem; }
+}

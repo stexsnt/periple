@@ -2,7 +2,7 @@
 // et que les sorties attendues (predire / ordre) sont exactes.
 const fs = require("fs"), path = require("path");
 const src = f => fs.readFileSync(path.join(__dirname, "..", "js", f), "utf8");
-const { PARCOURS, DEFIS, PY_HARNESS, memesSorties } = new Function(src("contenu.js") + src("escales-anciennes.js") + src("escales-modernes.js") + src("moteur.js") + "; return {PARCOURS, DEFIS, PY_HARNESS, memesSorties};")();
+const { PARCOURS, DEFIS, PY_HARNESS, memesSorties } = new Function(src("contenu.js") + src("escales-anciennes.js") + src("escales-grands-noms-1.js") + src("escales-grands-noms-2.js") + src("escales-modernes.js") + src("moteur.js") + "; return {PARCOURS, DEFIS, PY_HARNESS, memesSorties};")();
 
 // Les numéros d'étape doivent être uniques dans un chapitre (voir « numero » dans bilan.js).
 for (const c of [...PARCOURS.flatMap(p => p.chapitres), DEFIS]) {

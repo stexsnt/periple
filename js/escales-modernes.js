@@ -485,10 +485,10 @@ const ESCALES_CONT = [
 
 /* ----- Assemblage : les escales rejoignent leur époque, dans l'ordre chronologique ----- */
 PARCOURS.splice(1, 0, { id: "moy", titre: "Moyen Âge", sous: "De l'Inde à l'Italie, par Bagdad", chapitres: [] });
-[["ant", ESCALES_ANT], ["moy", ESCALES_MOY], ["mod", ESCALES_MOD], ["cont", ESCALES_CONT]].forEach(([id, liste]) => {
+[["ant", [...ESCALES_ANT, ...GRANDS_NOMS.ant]], ["moy", [...ESCALES_MOY, ...GRANDS_NOMS.moy]], ["mod", [...ESCALES_MOD, ...GRANDS_NOMS.mod]], ["cont", [...ESCALES_CONT, ...GRANDS_NOMS.cont]]].forEach(([id, liste]) => {
   const p = PARCOURS.find(q => q.id === id); p.chapitres.push(...liste); p.chapitres.sort((a, b) => a.an - b.an);
 });
-const NOMS_COURTS = { bombelli: "Bombelli", babylone: "Babylone et √2", pythagore: "Pythagore", zenon: "Zénon", euclide: "Euclide", archimede: "Archimède", eratosthene: "Ératosthène", brahmagupta: "Brahmagupta", alkhwarizmi: "Al-Khwarizmi", fibonacci: "Fibonacci", partis: "Pascal et Fermat", newton: "Newton", konigsberg: "Euler", galois: "Galois", cantor: "Cantor", hilbert: "Hilbert", turing: "Turing", montyhall: "Monty Hall", fermat: "Fermat" };
+const NOMS_COURTS = { ...NOMS_COURTS_GN, bombelli: "Bombelli", babylone: "Babylone et √2", pythagore: "Pythagore", zenon: "Zénon", euclide: "Euclide", archimede: "Archimède", eratosthene: "Ératosthène", brahmagupta: "Brahmagupta", alkhwarizmi: "Al-Khwarizmi", fibonacci: "Fibonacci", partis: "Pascal et Fermat", newton: "Newton", konigsberg: "Euler", galois: "Galois", cantor: "Cantor", hilbert: "Hilbert", turing: "Turing", montyhall: "Monty Hall", fermat: "Fermat" };
 PARCOURS.flatMap(p => p.chapitres).forEach((c, k) => { c.num = k + 1; c.court = NOMS_COURTS[c.id] || c.titre; });
 A_VENIR.length = 0;
 
@@ -548,6 +548,6 @@ if (typeof LEXIQUE !== "undefined") LEXIQUE.push(
   { t: "Descente infinie", c: "fermat", d: "Raisonnement de Fermat : si une solution entraîne toujours une solution plus petite en entiers positifs, il n'y a aucune solution, car on ne peut pas descendre sans fin." },
   { t: "Contre-exemple", c: "fermat", d: "Un seul cas où une affirmation générale est fausse. Il suffit à la réfuter, alors qu'aucune liste d'exemples ne suffit à la démontrer." },
   { t: "Assistant de preuve", c: "fermat", d: "Logiciel, comme Lean, qui contrôle qu'une démonstration écrite dans son langage ne contient aucune étape injustifiée." },
-  { t: "Sophie Germain", c: "fermat", d: "Mathématicienne française (1776-1831), autodidacte. Elle écrit à Gauss sous le nom de M. Le Blanc et élabore un plan pour démontrer le théorème de Fermat." },
+  { t: "Sophie Germain", c: "germain", d: "Mathématicienne française (1776-1831), autodidacte. Elle écrit à Gauss sous le nom de M. Le Blanc et élabore un plan pour démontrer le théorème de Fermat." },
   { t: "Andrew Wiles", c: "fermat", d: "Mathématicien britannique, né en 1953. Il annonce en 1993 la démonstration du théorème de Fermat et la complète en 1994 avec Richard Taylor." },
 );

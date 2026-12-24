@@ -6,16 +6,16 @@ Aucun serveur, aucun compte, aucune donnée transmise. Le moteur est celui des s
 
 ## Contenu
 
-Dix-neuf escales, réparties en quatre époques. Chacune comporte une manipulation interactive, une leçon de contexte
+Vingt-neuf escales, réparties en quatre époques. Chacune comporte une manipulation interactive, une leçon de contexte
 avec un encadré « Histoire ou légende ? », des questions, une série « À toi » dont les réponses se calculent et s'écrivent, et une fiche ;
-quatorze d'entre elles ont un exercice Python. Chaque erreur prévue reçoit son propre message.
+vingt-quatre d'entre elles ont un exercice Python. Chaque erreur prévue reçoit son propre message.
 
 | Époque | Escales |
 |---|---|
-| Antiquité | Babylone et √2, Pythagore et les irrationnels, Zénon, Euclide, Archimède et π, Ératosthène |
+| Antiquité | Babylone et √2, Pythagore et les irrationnels, Zénon, Euclide, Archimède et π, Ératosthène, Hypatie et les coniques |
 | Moyen Âge | Brahmagupta et le zéro, al-Khwarizmi, Fibonacci |
-| Temps modernes | Bombelli et les nombres impossibles, Pascal et Fermat, Newton, Euler et Königsberg |
-| Époque contemporaine | Galois, Cantor, Hilbert, Turing, Monty Hall, Fermat et Wiles (1637-1995, vérification par ordinateur en 2026) |
+| Temps modernes | Bombelli et les nombres impossibles, Descartes, Pascal et Fermat, Newton, Leibniz, Jacques Bernoulli, Euler et Königsberg, Bayes |
+| Époque contemporaine | Sophie Germain, Galois, Ada Lovelace, Cantor, Sofia Kovalevskaïa, Emmy Noether, Hilbert, Gödel, Turing, Monty Hall, Fermat et Wiles (1637-1995, vérification par ordinateur en 2026) |
 
 Une section Problèmes propose quatorze énigmes historiques (réponse à saisir ou programme Python), listées dans `DEFIS`.
 Chaque époque a sa couleur et son ornement : on les retrouve dès qu'on entre dans une escale ou un problème.
@@ -24,6 +24,7 @@ Chaque époque a sa couleur et son ornement : on les retrouve dès qu'on entre d
 
 - `js/contenu.js` : les trois escales du pilote et les problèmes ; le format de chaque type d'étape est décrit en tête de fichier.
 - `js/escales-anciennes.js`, `js/escales-modernes.js` : les seize autres escales, leur lexique, et l'assemblage par époque.
+- `js/escales-grands-noms-1.js`, `js/escales-grands-noms-2.js` : les dix escales de décembre 2026 (d'Hypatie à Gödel) et leur lexique, rangées par époque dans `GRANDS_NOMS` ; leurs manipulations et leurs vignettes sont dans `js/manips-grands-noms.js`.
 - `js/periple.js` : l'accueil (figure, frise), les étapes « pari », « manip » et « reponse », les manipulations du pilote.
 - `js/manips.js` : les manipulations des autres escales.
 - `js/lexique.js` : termes et personnages, repris en fiches de révision.
